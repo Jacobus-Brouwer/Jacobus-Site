@@ -3,20 +3,21 @@
 /*
  * Jacobus Brouwer: portfolio styles
  *
- * Drawing-sheet discipline: white paper, navy ink, hairline rules.
- * Headings, navigation, tables and captions use Archivo Narrow (the
- * lettering of a technical drawing); running text uses Source Serif 4.
- * The one bold element is the framed lines plan on the home page.
+ * Modelled on a design office's project catalogue: a grid of uniform
+ * drawings, newest first; each project page opens with its particulars
+ * beside the lead drawing. Archivo Narrow (condensed, technical lettering)
+ * for titles, labels and tables; Archivo for running text; navy ink.
  */
 
 :root {
   --ink: #1b4965;
   --text: #1e2a33;
   --muted: #5c6c77;
-  --hairline: #c9d5dd;
+  --hairline: #d3dde3;
   --wash: #f3f7f9;
   --sea: #5fa8d3;
-  --measure: 42rem;
+  --wide: 72rem;
+  --measure: 44rem;
 }
 
 html {
@@ -29,7 +30,7 @@ body {
 }
 
 /* ------------------------------------------------------------
-   Page frame: one centred column, no sidebars
+   Page frame: one wide column, no sidebars
    ------------------------------------------------------------ */
 .page {
   max-width: none;
@@ -37,9 +38,9 @@ body {
 
 .page > #quartz-body {
   display: block;
-  max-width: calc(var(--measure) + 3rem);
+  max-width: calc(var(--wide) + 4rem);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 2rem;
 }
 
 .page > #quartz-body .sidebar {
@@ -62,6 +63,10 @@ body {
   display: none;
 }
 
+.page > #quartz-body .page-footer {
+  margin-top: 0;
+}
+
 /* ------------------------------------------------------------
    Navigation
    ------------------------------------------------------------ */
@@ -76,8 +81,8 @@ body {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  padding: 1.6rem 0 0.8rem;
-  margin-bottom: 2.75rem;
+  padding: 1.75rem 0 0.9rem;
+  margin-bottom: 3rem;
   border-bottom: 1px solid var(--ink);
   font-family: var(--headerFont);
 }
@@ -90,13 +95,13 @@ body {
 
 .site-nav .site-name {
   color: var(--ink);
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-weight: 700;
 }
 
 .site-nav ul {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -104,7 +109,6 @@ body {
 
 .site-nav ul a {
   font-size: 1.05rem;
-  font-weight: 400;
   padding-bottom: 0.15rem;
   border-bottom: 2px solid transparent;
 }
@@ -121,10 +125,10 @@ body {
 }
 
 /* ------------------------------------------------------------
-   Running text
+   Text
    ------------------------------------------------------------ */
 .page article {
-  font-size: 1.075rem;
+  font-size: 1.0625rem;
   line-height: 1.65;
 }
 
@@ -133,6 +137,16 @@ body {
 .page article td {
   color: var(--text);
   hyphens: manual;
+}
+
+.page article > p,
+.page article > ul,
+.page article > ol,
+.page article > h2,
+.page article > h3,
+.page article > blockquote,
+.page article > div.table-container {
+  max-width: var(--measure);
 }
 
 .page article p {
@@ -154,32 +168,31 @@ body {
   font-weight: 600;
 }
 
-/* Lead paragraph directly under the page title */
-.page article h1 + p {
-  font-size: 1.25rem;
-  line-height: 1.5;
-  margin-bottom: 1.5rem;
-}
-
 /* ------------------------------------------------------------
-   Headings
+   Headings: project titles set like a design office's catalogue
    ------------------------------------------------------------ */
 .page article h1,
 .page article h2,
 .page article h3 {
   font-family: var(--headerFont);
   color: var(--ink);
-  letter-spacing: 0;
 }
 
 .page article h1 {
-  font-size: 2.75rem;
+  font-size: 3.2rem;
   font-weight: 700;
-  line-height: 1.05;
-  margin: 0 0 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
 }
 
-/* Each section starts like a new sheet: a hairline across the column */
+.page article h1 + p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 .page article h2 {
   font-size: 1.6rem;
   font-weight: 700;
@@ -192,12 +205,21 @@ body {
 .page article h3 {
   font-size: 1.2rem;
   font-weight: 600;
-  margin: 2rem 0 0.4rem;
+  margin: 2rem 0 0.35rem;
 }
 
-/* Heading anchor icons are a notes-app feature; not needed here */
 .page article a[role="anchor"] {
   display: none;
+}
+
+/* Home: centred title above the grid */
+body[data-slug="index"] .page article {
+  text-align: center;
+}
+
+body[data-slug="index"] .page article > p {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ------------------------------------------------------------
@@ -218,7 +240,6 @@ body {
 }
 
 .page article a:hover {
-  color: var(--ink);
   text-decoration-thickness: 2px;
 }
 
@@ -228,12 +249,186 @@ body {
 
 a:focus-visible {
   outline: 2px solid var(--sea);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 /* ------------------------------------------------------------
-   Figures: drawings sit on white with a hairline frame.
-   A line of italics straight after an image is its caption.
+   Project grid (home)
+   ------------------------------------------------------------ */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3.5rem 2.75rem;
+  margin: 1rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.project-grid li {
+  margin: 0;
+}
+
+.project-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--headerFont);
+}
+
+.tile-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.tile-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.tile-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  background: var(--wash);
+  color: var(--ink);
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.tile-year {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tile-name {
+  margin-top: 0.15rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tile-note {
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.project-tile:hover .tile-name {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--sea);
+  text-underline-offset: 0.25em;
+}
+
+/* ------------------------------------------------------------
+   Project page head: particulars beside the lead drawing
+   ------------------------------------------------------------ */
+.project-head {
+  display: grid;
+  grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+  margin: 1.75rem 0 2.75rem;
+}
+
+.project-head:not(:has(img)) {
+  grid-template-columns: minmax(0, 28rem);
+}
+
+.project-head > p {
+  margin: 0;
+}
+
+.project-head div.table-container {
+  margin: 0;
+}
+
+/* Key/value tables: no header row; label in small capitals of the narrow face */
+.page article table thead tr:not(:has(th:not(:empty))) {
+  display: none;
+}
+
+.page article div.table-container {
+  margin: 1.25rem 0 1.75rem;
+}
+
+.page article div.table-container > table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.page article div.table-container > table > * {
+  line-height: 1.4;
+}
+
+.page article table th,
+.page article table td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.page article table th {
+  font-family: var(--headerFont);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--ink);
+}
+
+.page article table tr {
+  border: 0;
+}
+
+.page article table tbody tr:first-child td {
+  border-top: 1px solid var(--ink);
+}
+
+.page article table thead:has(th:not(:empty)) + tbody tr:first-child td {
+  border-top: 0;
+}
+
+.project-head table td:first-child,
+body[data-slug="contact"] .page article table td:first-child {
+  width: 40%;
+  font-family: var(--headerFont);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 0.62rem;
+}
+
+/* ------------------------------------------------------------
+   Figures: drawings on white, caption underneath
    ------------------------------------------------------------ */
 .page article img {
   content-visibility: visible;
@@ -241,74 +436,56 @@ a:focus-visible {
   max-width: 100%;
   height: auto;
   margin: 1.5rem 0 0.4rem;
-  border: 1px solid var(--hairline);
+  border: 0;
   border-radius: 0;
   background: #ffffff;
+}
+
+.project-head img {
+  margin-top: 0;
+  width: auto;
+  max-height: 34rem;
 }
 
 .page article p > img + em {
   display: block;
   transform: none;
-  margin-top: 0.5rem;
+  margin-top: 0.6rem;
   font-family: var(--headerFont);
   font-style: normal;
   font-size: 0.95rem;
   line-height: 1.4;
   color: var(--muted);
-}
-
-/* Home page: the lines plan framed like a drawing sheet border */
-body[data-slug="index"] .page article img {
-  box-sizing: border-box;
-  border: 1px solid var(--ink);
-  outline: 1px solid var(--hairline);
-  outline-offset: 6px;
-  padding: 1.25rem 1rem;
-  margin: 2.25rem 7px 0.4rem;
-  max-width: calc(100% - 14px);
-}
-
-body[data-slug="index"] .page article p > img + em {
-  margin-top: 1.1rem;
+  max-width: var(--measure);
 }
 
 /* ------------------------------------------------------------
-   Tables: hairline grids, like the tables on a drawing
+   Sailing record (About)
    ------------------------------------------------------------ */
-.page article div.table-container {
-  margin: 1rem 0 1.5rem;
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin: 2.5rem 0 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
 }
 
-.page article div.table-container > table {
-  border-collapse: collapse;
-  border-radius: 0;
-  padding: 0;
-  margin: 0;
+.stats strong {
+  display: block;
   font-family: var(--headerFont);
-  font-size: 0.98rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.page article div.table-container > table > * {
-  line-height: 1.35;
-}
-
-.page article table th,
-.page article table td {
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--hairline);
-  text-align: left;
-  vertical-align: top;
-}
-
-.page article table th {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
   color: var(--ink);
-  font-weight: 600;
-  background: var(--wash);
+  margin-bottom: 0.45rem;
 }
 
-.page article table tr {
-  border: 0;
+.stats span {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--muted);
 }
 
 /* ------------------------------------------------------------
@@ -327,7 +504,6 @@ body[data-slug="index"] .page article p > img + em {
   padding: 0.25rem 0 0.25rem 1.1rem;
   border-left: 2px solid var(--ink);
   background: none;
-  font-style: normal;
 }
 
 .page article code {
@@ -343,11 +519,11 @@ body[data-slug="index"] .page article p > img + em {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  margin: 4rem 0 2rem;
+  margin: 4.5rem 0 2rem;
   padding-top: 0.9rem;
   border-top: 1px solid var(--ink);
   font-family: var(--headerFont);
-  font-size: 0.98rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 
@@ -358,7 +534,7 @@ body[data-slug="index"] .page article p > img + em {
 
 .site-footer ul {
   display: flex;
-  gap: 1.25rem;
+  gap: 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -376,8 +552,28 @@ body[data-slug="index"] .page article p > img + em {
 }
 
 /* ------------------------------------------------------------
-   Phones
+   Tablet and phone
    ------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.75rem 1.75rem;
+  }
+
+  .project-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .project-head > p {
+    order: -1;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 600px) {
   .page > #quartz-body {
     padding: 0 1.1rem;
@@ -393,15 +589,11 @@ body[data-slug="index"] .page article p > img + em {
   }
 
   .page article {
-    font-size: 1.05rem;
+    font-size: 1.03rem;
   }
 
   .page article h1 {
-    font-size: 2.2rem;
-  }
-
-  .page article h1 + p {
-    font-size: 1.15rem;
+    font-size: 2.4rem;
   }
 
   .page article h2 {
@@ -409,15 +601,16 @@ body[data-slug="index"] .page article p > img + em {
     margin-top: 2.5rem;
   }
 
-  body[data-slug="index"] .page article img {
-    padding: 0.6rem 0.4rem;
-    outline-offset: 4px;
-    margin: 1.75rem 5px 0.4rem;
-    max-width: calc(100% - 10px);
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
   }
-}
 
-/* A table with an empty header row (used for key/value lists) shows no header */
-.page article table thead tr:not(:has(th:not(:empty))) {
-  display: none;
+  .tile-text {
+    font-size: 2.2rem;
+  }
+
+  .stats strong {
+    font-size: 2.1rem;
+  }
 }

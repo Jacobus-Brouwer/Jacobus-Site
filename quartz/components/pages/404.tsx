@@ -14,7 +14,7 @@ const NotFound: QuartzComponent = ({ cfg }: QuartzComponentProps) => {
         by the tide.
       </p>
       <p>
-        Try the <a href={base}>home page</a> or the <a href={`${base}portfolio`}>portfolio</a>.
+        Try the <a href={base}>projects</a> or the <a href={`${base}about`}>about page</a>.
       </p>
     </article>
   )

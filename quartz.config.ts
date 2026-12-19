@@ -4,9 +4,9 @@ import * as Plugin from "./quartz/plugins"
 const config: QuartzConfig = {
   configuration: {
     pageTitle: "Jacobus Brouwer",
-    pageTitleSuffix: " — Yacht Design & Maritime Engineering",
+    pageTitleSuffix: "",
     enableSPA: true,
-    enablePopovers: true,
+    enablePopovers: false,
     analytics: null,
     locale: "en-GB",
     baseUrl: "jacobus-brouwer.github.io/Jacobus-Site",
@@ -17,7 +17,7 @@ const config: QuartzConfig = {
         cdnCaching: true,
         typography: {
           header: { name: "Archivo Narrow", weights: [400, 600, 700] },
-          body: "Source Serif 4",
+          body: "Archivo",
           code: "JetBrains Mono",
         },
         colors: {
@@ -70,8 +70,6 @@ const config: QuartzConfig = {
       Plugin.AliasRedirects(),
       Plugin.ComponentResources(),
       Plugin.ContentPage(),
-      Plugin.FolderPage(),
-      Plugin.TagPage(),
       Plugin.ContentIndex({
         enableSiteMap: true,
         enableRSS: true,

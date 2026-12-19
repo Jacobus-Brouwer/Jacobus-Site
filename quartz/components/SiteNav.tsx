@@ -3,8 +3,8 @@ import { FullSlug, pathToRoot, resolveRelative } from "../util/path"
 
 // Site-wide navigation bar. Order and labels live here.
 const links: [label: string, slug: string][] = [
-  ["Portfolio", "portfolio"],
-  ["CV", "cv"],
+  ["Projects", "index"],
+  ["About", "about"],
   ["Contact", "contact"],
 ]
 
@@ -17,7 +17,13 @@ export default (() => {
     const is404 = current === "404"
     const home = is404 ? base : pathToRoot(current)
     const href = (slug: string) =>
-      is404 ? `${base}${slug}` : resolveRelative(current, slug as FullSlug)
+      slug === "index"
+        ? home
+        : is404
+          ? `${base}${slug}`
+          : resolveRelative(current, slug as FullSlug)
+    const isCurrent = (slug: string) =>
+      current === slug || (slug === "index" && current.startsWith("projects/"))
     return (
       <nav class="site-nav" aria-label="Main">
         <a class="site-name" href={home}>
@@ -28,7 +34,7 @@ export default (() => {
             <li>
               <a
                 href={href(slug)}
-                aria-current={current === slug ? "page" : undefined}
+                aria-current={isCurrent(slug) ? "page" : undefined}
               >
                 {label}
               </a>

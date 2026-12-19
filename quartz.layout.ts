@@ -5,6 +5,8 @@ import * as Component from "./quartz/components"
 import SiteNav from "./quartz/components/SiteNav"
 // @ts-ignore
 import SiteFooter from "./quartz/components/SiteFooter"
+// @ts-ignore
+import ProjectGrid from "./quartz/components/ProjectGrid"
 
 // The animated wave background (DoodleWaves) and the graph view were removed
 // for a cleaner portfolio. To bring the waves back, import
@@ -13,7 +15,7 @@ import SiteFooter from "./quartz/components/SiteFooter"
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [SiteNav()],
-  afterBody: [],
+  afterBody: [ProjectGrid()],
   footer: SiteFooter({
     links: {
       LinkedIn: "https://www.linkedin.com/in/jacobus-brouwer-65a503207/",
