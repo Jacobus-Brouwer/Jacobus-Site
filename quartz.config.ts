@@ -4,7 +4,7 @@ import * as Plugin from "./quartz/plugins"
 const config: QuartzConfig = {
   configuration: {
     pageTitle: "Jacobus Brouwer",
-    pageTitleSuffix: " — Yacht & Powercraft Design",
+    pageTitleSuffix: " — Yacht Design & Maritime Engineering",
     enableSPA: true,
     enablePopovers: true,
     analytics: null,

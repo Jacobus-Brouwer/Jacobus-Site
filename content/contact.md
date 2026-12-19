@@ -25,6 +25,6 @@ Whether you want to talk about yacht design, collaborate on a project, or just s
 ## Based in
 
 
-Southampton, UK — studying at Southampton Solent University
+Southampton, UK, studying at the University of Southampton
 
 ---
