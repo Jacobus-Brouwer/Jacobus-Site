@@ -1,46 +1,39 @@
 ---
 title: Portfolio
+description: Racing yacht design, foiling Moth, tidal turbine and keel optimisation projects by Jacobus Brouwer, plus first-year naval architecture coursework.
 tags:
   - portfolio
   - design
 ---
-[[index|ABOUT]]   [[portfolio|PORTFOLIO]]   [[blog/index|BLOG]]   [[cv|CV]]    [[contact|CONTACT]]
-
-
 # Portfolio
 
-Current projects first, followed by coursework from my year at Southampton Solent University.
+Current projects first, then coursework from my first year at Southampton Solent University.
 
----
+- [[#9.15 m Racing Yacht Concept|9.15 m racing yacht concept]]
+- [[#SuMoth Challenge|SuMoth Challenge]]
+- [[#Floating Tidal Turbine|Floating tidal turbine]]
+- [[#Keel Optimisation Pipeline|Keel optimisation pipeline]]
+- [[#Coursework at Southampton Solent University|Coursework]]: inclining experiment, model sailboat, dory
 
-## ORC Sportsboat Concept
+## 9.15 m Racing Yacht Concept
 
-**Personal design project · in progress** · Maxsurf
+| Role | Tools | Status |
+| --- | --- | --- |
+| Designer, personal project | Python, Maxsurf | Concept in progress |
 
-A 9.15 m sportsboat designed around the ORC rule from the start, while still able to race coastal events. The MAT 11 was the starting inspiration.
+What would a boat look like if every part of it had to earn its place? This project is my attempt to find out.
 
-What's driving the design so far:
+It is a concept for a 9.15 m racing yacht for high-level inshore and coastal racing under ORC: fully crewed, sailed hard, and raced every day of a regatta week. Rather than starting from a shape, I started from constraints: the rating rule, the wind and sea it will race in, and how it travels between events. Some constraints are hard; it has to pack into a standard shipping container. Others are wants, and part of the work is putting a price on each one, so the compromises are chosen rather than assumed.
 
-- **Fast for its length in nearly all wind speeds.** The hull has minimal overhangs. I dropped an earlier concept with a long transom overhang to avoid dragging a wet transom in light air.
-- **Righted mainly by crew weight.** A fairly tender hull, with righting moment moved from the bulb to the crew to cut displacement. I'm checking stability in Maxsurf.
-- **Appendage placement.** I'm choosing the keel and rudder positions with hull–appendage wave interference in mind, balanced against weight distribution, lift and how well the boat helms.
-- **Hull form.** The current concept has a chine just above the waterline running into vertical topsides, with an inverse sheer.
+The other half of the project is the method. I'm building a design pipeline in Python: a parametric hull modeller, a velocity prediction program, and performance models of increasing fidelity, from empirical data on real boats through to CFD. It treats the hull, rig and appendages as one coupled problem, so each pushes and pulls on the others, as a design spiral should.
 
-The project is at the research and concept stage.
-
-%% Image slot: drop orc-sportsboat-profile.png into content/, then delete this line and the closing marker
-![[orc-sportsboat-profile.png]]
-%%
-
-%% Image slot: orc-sportsboat-chine-section.png
-![[orc-sportsboat-chine-section.png]]
-%%
-
----
+The guiding principle is function over form. If it ends up looking right, it will be because it is the optimum.
 
 ## SuMoth Challenge
 
-**University of Southampton team · 2026/27**
+| Role | Team | Year |
+| --- | --- | --- |
+| Team member | University of Southampton | 2026–27 |
 
 SuMoth is a student competition to design, build and race a more sustainable foiling Moth. This year our team is:
 
@@ -48,41 +41,29 @@ SuMoth is a student competition to design, build and race a more sustainable foi
 - replacing last year's carbon-tube rudder gantry, which snapped while racing because the fibres weren't oriented correctly for the loads;
 - building a new marine-ply hull using the tortured-ply method.
 
-For the new hull, I've proposed a simpler alternative: a half-cylinder main hull with a separate multi-panel conical bow and a one- or two-piece steamed-ply deck.
-
-%% Image slot: sumoth-boat.jpg
-![[sumoth-boat.jpg]]
-%%
-
-%% Image slot: sumoth-hull-concept.jpg
-![[sumoth-hull-concept.jpg]]
-%%
-
-%% Image slot: sumoth-gantry.jpg (the snapped gantry)
-![[sumoth-gantry.jpg]]
-%%
-
----
+![[sumoth-boat.jpg|520]]
+*The Southampton SuMoth boat.*
 
 ## Floating Tidal Turbine
 
-**Group design project · 2026/27**
+| Role | Team | Year |
+| --- | --- | --- |
+| Bending moment and transmission losses | Group design project | 2026–27 |
 
-Our group is designing a floating tidal turbine based on Magallanes Renovables' designs, for a site in the Faroe Islands set in the brief. We're optimising primarily for material weight and cost, and designing for very harsh conditions, vibration and robustness. We're likely to use cored carbon composite blades, with the blade geometry modelled on a whale fin.
+Our group is designing a floating tidal turbine based on Magallanes Renovables' designs, for a site in the Faroe Islands. We're optimising primarily for material weight and cost, and designing for very harsh conditions, vibration and robustness. We're likely to use cored carbon composite blades, with the blade geometry modelled on a whale fin.
 
 My part is researching how to design for bending moment and how to reduce transmission losses.
 
-%% Image slot: tidal-concept.png
-![[tidal-concept.png]]
-%%
-
----
+![[tidal-concept.jpg|300]]
+*Early-stage rotor concept.*
 
 ## Keel Optimisation Pipeline
 
-**Personal open-source project** · Python, XFOIL, AVL, Git · [GitHub →](https://github.com/Jacobus-Brouwer/yacht-cfd)
+| Role | Tools | Code |
+| --- | --- | --- |
+| Sole developer | Python, XFOIL, AVL, Git | [yacht-cfd on GitHub](https://github.com/Jacobus-Brouwer/yacht-cfd) |
 
-An open-source pipeline that generates parameterised keel geometry, analyses it and searches for the best-performing design. Version 1 targets a single balanced spade keel. The parts built so far:
+An open-source pipeline that generates parameterised keel geometry, analyses it and searches for the best-performing design. It is one part of the design pipeline behind the 9.15 m concept. Version 1 targets a single balanced spade keel. The parts built so far:
 
 - a NACA 4-digit section generator;
 - an XFOIL wrapper, validated against NACA Report 824;
@@ -92,25 +73,23 @@ An open-source pipeline that generates parameterised keel geometry, analyses it 
 
 The next stage is to reproduce Ljungqvist's published YD40 keel optimisation, using a Gaussian process surrogate to reduce the number of evaluations needed.
 
----
+## Coursework at Southampton Solent University
 
-*The projects below are coursework from my year of Yacht & Powercraft Design at Southampton Solent University (2025/26).*
+Projects from my first year of Yacht & Powercraft Design (2025–26).
 
----
+### Inclining Experiment
 
-## Inclining Experiment
-
-**SEF427 Naval Architecture · 88%** · AutoCAD, Excel, lab testing
+| Module | Tools | Result |
+| --- | --- | --- |
+| SEF427 Naval Architecture | AutoCAD, Excel, lab testing | 88% |
 
 A transverse stability investigation on a box-shaped catamaran model. The experiment measures metacentric height (GM) by the inclining method in two conditions: solid ballast, and solid ballast with free water to show the free surface effect.
 
 ![[catamaran-heel-test.png]]
-
-The model at 0° and 5° heel, showing the pendulum deflection used to measure the angle of inclination and calculate GM.
+*The model at 0° and 5° heel, showing the pendulum deflection used to measure the angle of inclination and calculate GM.*
 
 ![[catamaran-experiment-drawing.png]]
-
-General arrangement drawn in AutoCAD, showing Part A (solid ballast) and Part B (solid and water ballast) in front elevation, side elevation and plan.
+*General arrangement drawn in AutoCAD: Part A (solid ballast) and Part B (solid and water ballast) in front elevation, side elevation and plan.*
 
 | Metric | Theoretical | Experimental | Discrepancy |
 |---|---|---|---|
@@ -118,15 +97,13 @@ General arrangement drawn in AutoCAD, showing Part A (solid ballast) and Part B 
 | GM (free surface) | 0.2114 m | 0.2645 m | 25.1% |
 | FSE correction | 0.00794 m | — | — |
 
-%% Image slot: inclining-gm-plot.png
-![[inclining-gm-plot.png]]
-%%
+I wrote up what the experiment taught me, including a comparison with the polar method, in [[blog/why-stability-matters|Why stability matters]].
 
----
+### Model Sailboat Design
 
-## Model Sailboat Design
-
-**Rating-rule model yacht** · Maxsurf, AutoCAD
+| Tools | Year |
+| --- | --- |
+| Maxsurf, AutoCAD | 2025–26 |
 
 A model sailing yacht designed to a class rating rule. I did the hull design and hydrostatics in Maxsurf and drew the lines plan, sail and keel plan and construction plan in AutoCAD. The year ran out before we could build and race our own hulls, so the class built wooden one-design models instead, each with our own keel and sail plan.
 
@@ -144,29 +121,14 @@ A model sailing yacht designed to a class rating rule. I did the hull design and
 | GM | 0.232 m |
 | Rating, (L + √SA) / 1.8 | 70.0 |
 
-%% Image slot: model-yacht-hull-render.png
-![[model-yacht-hull-render.png]]
-%%
-
-%% Image slot: model-yacht-lines-plan.png and model-yacht-lines-plan.pdf
 ![[model-yacht-lines-plan.png]]
-[[model-yacht-lines-plan.pdf|Download the full-size lines plan (PDF) →]]
-%%
+*Lines plan, A3 at 1:3. [[model-yacht-lines-plan.pdf|Download the full-size PDF]].*
 
-%% Image slot: model-yacht-sail-keel-plan.png and model-yacht-sail-keel-plan.pdf
-![[model-yacht-sail-keel-plan.png]]
-[[model-yacht-sail-keel-plan.pdf|Download the full-size sail and keel plan (PDF) →]]
-%%
+### Dory Hull Design
 
-%% Image slot: model-yacht-photo.jpg (the wooden one-design with my keel and rig)
-![[model-yacht-photo.jpg]]
-%%
-
----
-
-## Dory Hull Design
-
-**Semester 1** · Maxsurf, AutoCAD
+| Tools | Year |
+| --- | --- |
+| Maxsurf, AutoCAD | 2025–26 |
 
 Lines plan for a 5.21 m dory: profile, half-breadth plan, body plan and hydrostatics.
 
@@ -184,10 +146,4 @@ Lines plan for a 5.21 m dory: profile, half-breadth plan, body plan and hydrosta
 
 Looking back, I would present the drawing differently: the second plan view below the half-breadth plan should have been the sectional area curve. The low GM should also have sent me back to the hull form and my stability calculations much earlier in the design spiral.
 
-%% Image slot: dory-hydrostatics.png
-![[dory-hydrostatics.png]]
-%%
-
----
-
-*Want to discuss a project or collaborate? Head over to my [[contact|contact page]].*
+Want to discuss a project? [[contact|Get in touch]].

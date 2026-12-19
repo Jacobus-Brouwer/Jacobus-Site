@@ -4,7 +4,6 @@ tags:
   - blog
 ---
 
-[[index|ABOUT]]   [[portfolio|PORTFOLIO]]   [[blog/index|BLOG]]   [[cv|CV]]    [[contact|CONTACT]]
 
 # Blog
 

@@ -1,26 +1,40 @@
 ---
 title: Jacobus Brouwer
+description: Maritime engineering student at the University of Southampton, working towards a career designing high-performance racing yachts.
 aliases:
   - home
 tags: []
 ---
 # Jacobus Brouwer
 
-[[index|ABOUT]]   [[portfolio|PORTFOLIO]]   [[blog/index|BLOG]]   [[cv|CV]]    [[contact|CONTACT]]
+Maritime engineering student at the University of Southampton, working towards a career designing high-performance racing yachts.
 
-## About
+![[hero-lines.png]]
+*Lines plan for a 5.21 m dory, drawn in Maxsurf and AutoCAD.*
 
-I'm Jacobus Brouwer, an MEng Maritime Engineering student at the University of Southampton. I transferred after a year of Yacht & Powercraft Design at Southampton Solent University. My aim is to design high-performance racing yachts, and most of my coursework, side projects and sailing point that way.
+I transferred to the Southampton MEng after a year of Yacht & Powercraft Design at Southampton Solent University. I'm most interested in the hydrodynamics and stability of racing yachts, rating rules, and computational tools that lead to better early-stage design decisions.
 
-I'm most interested in the hydrodynamics and stability of racing yachts, rating rules, and computational tools that lead to better early-stage design decisions.
+## Current work
 
-## What I'm working on
+### [[portfolio#9.15 m Racing Yacht Concept|9.15 m racing yacht concept]]
 
-- **ORC sportsboat concept:** my own 9.15 m racing yacht, designed around the ORC rule but able to race coastal events. Stability is being checked in Maxsurf. [[portfolio#ORC Sportsboat Concept|More →]]
-- **SuMoth Challenge:** the University of Southampton team designing and building a foiling Moth. This year we're redesigning the wing bars, rudder gantry and main vertical foils, and building a new hull. [[portfolio#SuMoth Challenge|More →]]
-- **Floating tidal turbine (group design project):** a floating tidal turbine based on Magallanes Renovables' designs, sited in the Faroe Islands. My part is designing for bending moment and transmission losses. [[portfolio#Floating Tidal Turbine|More →]]
-- **Keel optimisation pipeline:** an open-source tool that generates parameterised keel geometry, analyses it with XFOIL and AVL, and searches for the best-performing design. [[portfolio#Keel Optimisation Pipeline|More →]]
-- **Firebrand Instruments:** co-founder of a marine instruments company developing a modular sensor network built on Raspberry Pi Pico microcontrollers.
+A concept for a 9.15 m inshore and coastal racing yacht, designed backwards from its requirements: the rule it races under, the conditions it will meet, and how it gets to regattas around the world. Alongside the boat, I'm developing the design pipeline behind it. It designs the hull, rig and appendages together, as one problem, instead of one after another.
+
+### [[portfolio#SuMoth Challenge|SuMoth Challenge]]
+
+The University of Southampton team designing, building and racing a foiling Moth. This year we're redesigning the wing bars, rudder gantry and main vertical foils, and building a new hull.
+
+### [[portfolio#Floating Tidal Turbine|Floating tidal turbine]]
+
+Group design project: a floating tidal turbine based on Magallanes Renovables' designs, sited in the Faroe Islands. My part is designing for bending moment and transmission losses.
+
+### [[portfolio#Keel Optimisation Pipeline|Keel optimisation pipeline]]
+
+An open-source Python tool that generates parameterised keel geometry, analyses it with XFOIL and AVL, and searches for the best-performing design.
+
+### Firebrand Instruments
+
+Co-founder of a marine instruments company developing a modular sensor network built on Raspberry Pi Pico microcontrollers.
 
 ## Sailing
 
@@ -28,6 +42,6 @@ I race inshore and offshore, mostly on the bow. Highlights of 2026 were a class 
 
 I have about 3,000 nm offshore, shorthanded and fully crewed, including over 2,000 nm as a volunteer watch leader on the sail training ship *Excelsior*. I'm working towards Yachtmaster Offshore.
 
-## Get in touch
+## Contact
 
-I'm always happy to talk about yacht design, rating rules or possible collaborations. Find me on the [[contact|contact page]] or on [LinkedIn](https://www.linkedin.com/in/jacobus-brouwer-65a503207/).
+Email me at [henrybrouwer0@gmail.com](mailto:henrybrouwer0@gmail.com) or find me on [LinkedIn](https://www.linkedin.com/in/jacobus-brouwer-65a503207/). My [[cv|CV]] has my education, experience and skills.

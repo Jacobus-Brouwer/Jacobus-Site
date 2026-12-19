@@ -1,30 +1,16 @@
 ---
 title: Contact
+description: How to contact Jacobus Brouwer.
 tags:
   - contact
 ---
+# Contact
 
-[[index|ABOUT]]   [[portfolio|PORTFOLIO]]   [[blog/index|BLOG]]   [[cv|CV]]    [[contact|CONTACT]]
+I'm looking for work experience in a racing yacht design office for summer 2027, and I'm always happy to talk about yacht design or a possible collaboration.
 
-# Get in Touch
-
-
-Whether you want to talk about yacht design, collaborate on a project, or just say hello — I'd love to hear from you.
-
----
-
-## Find me online
-
-
-- [Email](mailto:henrybrouwer0@gmail.com) 
-- [LinkedIn](https://www.linkedin.com/in/jacobus-brouwer-65a503207/) 
-- [Github](https://github.com/Jacobus-Brouwer) 
-
----
-
-## Based in
-
-
-Southampton, UK, studying at the University of Southampton
-
----
+| | |
+| --- | --- |
+| Email | [henrybrouwer0@gmail.com](mailto:henrybrouwer0@gmail.com) |
+| LinkedIn | [jacobus-brouwer](https://www.linkedin.com/in/jacobus-brouwer-65a503207/) |
+| GitHub | [Jacobus-Brouwer](https://github.com/Jacobus-Brouwer) |
+| Based in | Southampton, UK |

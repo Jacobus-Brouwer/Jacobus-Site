@@ -1,472 +1,423 @@
+@use "./base.scss";
+
 /*
- * Jacobus Brouwer — Quartz Custom Styles
- * Blue wave background · Beige page · Polished layout
+ * Jacobus Brouwer: portfolio styles
+ *
+ * Drawing-sheet discipline: white paper, navy ink, hairline rules.
+ * Headings, navigation, tables and captions use Archivo Narrow (the
+ * lettering of a technical drawing); running text uses Source Serif 4.
+ * The one bold element is the framed lines plan on the home page.
  */
 
-/* ============================================================
-   FULL-PAGE WAVE BACKGROUND
-   ============================================================ */
-
-.dw-bg {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: -1;
-  overflow: hidden;
+:root {
+  --ink: #1b4965;
+  --text: #1e2a33;
+  --muted: #5c6c77;
+  --hairline: #c9d5dd;
+  --wash: #f3f7f9;
+  --sea: #5fa8d3;
+  --measure: 42rem;
 }
 
-.dw-bg-layer {
-  position: absolute;
-  top: -15%;
-  left: -15%;
-  width: 130%;
-  height: 130%;
-  padding: 10px;
+html {
+  color-scheme: light;
 }
 
-.dw-bg-layer-1 {
-  animation: waveDrift1 25s ease-in-out infinite;
-}
-
-.dw-bg-layer-2 {
-  animation: waveDrift2 32s ease-in-out infinite;
-  opacity: 0.5;
-}
-
-@keyframes waveDrift1 {
-  0%   { transform: translate(0, 0); }
-  25%  { transform: translate(12px, -18px); }
-  50%  { transform: translate(-8px, -30px); }
-  75%  { transform: translate(-15px, -12px); }
-  100% { transform: translate(0, 0); }
-}
-
-@keyframes waveDrift2 {
-  0%   { transform: translate(0, 0); }
-  25%  { transform: translate(-14px, 12px); }
-  50%  { transform: translate(10px, 22px); }
-  75%  { transform: translate(16px, 8px); }
-  100% { transform: translate(0, 0); }
-}
-
-.dw-bg-row {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 5px 0;
-}
-
-/* ============================================================
-   PAGE LAYOUT — beige background, white content card
-   ============================================================ */
 body {
-  padding-left: 120px;
-  padding-right: 120px;
-  background: #C2DFE3;
-}
-#quartz-root {
-  background: #FFFFFF !important;
-  min-height: 100vh;
-  border-left: 2px solid #1B4965;
-  border-right: 2px solid #1B4965;
-  border-radius: 16px;
-  padding: 0.5rem 0;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-  overflow: hidden;
+  background: #ffffff;
+  color: var(--text);
 }
 
-/* Hide breadcrumb on home page */
-body[data-slug="index"] .breadcrumb-container {
+/* ------------------------------------------------------------
+   Page frame: one centred column, no sidebars
+   ------------------------------------------------------------ */
+.page {
+  max-width: none;
+}
+
+.page > #quartz-body {
+  display: block;
+  max-width: calc(var(--measure) + 3rem);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.page > #quartz-body .sidebar {
   display: none;
 }
 
-/* ============================================================
-   NAVIGATION BAR
-   Built via Quartz's explorer or a custom nav in index.md.
-   Style nav links at the top of the page.
-   ============================================================ */
+.page > #quartz-body .center,
+.page > #quartz-body footer {
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+}
 
-.custom-nav {
+.page > #quartz-body .page-header {
+  margin: 0;
+}
+
+.page > #quartz-body .center > hr,
+.page-footer:empty {
+  display: none;
+}
+
+/* ------------------------------------------------------------
+   Navigation
+   ------------------------------------------------------------ */
+.page-header header {
+  display: block;
+  margin: 0;
+}
+
+.site-nav {
   display: flex;
-  gap: 1.8rem;
-  justify-content: center;
-  padding: 1rem 0 1.5rem;
-  border-bottom: 1px solid #E2E2E2;
-  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.6rem 0 0.8rem;
+  margin-bottom: 2.75rem;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--headerFont);
 }
 
-.custom-nav a {
+.site-nav a {
+  color: var(--text);
   text-decoration: none;
-  color: #1B4965;
-  font-weight: 500;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.3rem 0;
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.25s ease, color 0.25s ease;
-}
-
-.custom-nav a:hover {
-  border-bottom-color: #5FA8D3;
-  color: #5FA8D3;
-}
-
-/* ============================================================
-   TYPOGRAPHY
-   ============================================================ */
-
-article {
-  max-width: 600px;
-  margin: 0 auto;
-  animation: pageFadeIn 0.5s ease both;
-}
-
-@keyframes pageFadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-article h1 {
-  font-family: "Fraunces", Georgia, serif;
-  font-weight: 700;
-  font-size: 2.2rem;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  margin-top: 1.5rem;
-  margin-bottom: 0.75rem;
-  color: var(--dark);
-}
-
-article h2 {
-  font-family: "Fraunces", Georgia, serif;
-  font-weight: 600;
-  font-size: 1.4rem;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-  margin-top: 2.5rem;
-  margin-bottom: 0.5rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--lightgray);
-  color: var(--dark);
-}
-
-article h3 {
-  font-weight: 600;
-  font-size: 1.1rem;
-  margin-top: 1.8rem;
-  margin-bottom: 0.4rem;
-  color: var(--dark);
-}
-
-article p {
-  margin-bottom: 1rem;
-  line-height: 1.75;
-}
-
-article strong {
-  color: var(--dark);
-  font-weight: 600;
-}
-
-article a {
-  transition: color 0.2s ease, opacity 0.2s ease;
-}
-
-article a:hover {
-  opacity: 0.8;
-}
-
-/* ============================================================
-   WAVE DIVIDER — use between projects with <hr class="wave-divider">
-   Or style all hr elements as wave dividers
-   ============================================================ */
-article hr {
-  border: none;
-  height: 30px;
-  margin: 2.5rem 0;
   background: none;
-  position: relative;
-  overflow: visible;
 }
 
-article hr::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 5%;
-  right: 5%;
-  height: 2px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M0,6 C8,6 12,2 20,2 C28,2 30,10 38,10 C46,10 50,2 58,2 C66,2 68,10 76,10 C84,10 88,2 96,2 C104,2 106,10 114,10 C122,10 126,2 134,2 C142,2 144,10 152,10 C160,10 164,2 172,2 C180,2 182,10 190,10 C198,10 200,6 200,6' fill='none' stroke='%231B4965' stroke-width='1.5' stroke-linecap='round' opacity='0.25'/%3E%3C/svg%3E") repeat-x;
-  background-size: 120px 12px;
-  height: 12px;
-  transform: translateY(-50%);
+.site-nav .site-name {
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
-/* ============================================================
-   BLOCKQUOTES
-   ============================================================ */
-article blockquote {
-  border-left: 3px solid #5FA8D3;
-  padding: 1rem 1.3rem;
-  margin: 1.8rem 0;
-  background: rgba(95, 168, 211, 0.06);
-  border-radius: 0 8px 8px 0;
-  font-family: "Fraunces", Georgia, serif;
-  font-style: italic;
-  font-size: 0.98rem;
-  line-height: 1.7;
-  color: var(--dark);
+.site-nav ul {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* ============================================================
-   TABLES
-   ============================================================ */
-article table {
-  border-collapse: collapse;
-  width: 100%;
-  margin: 1.2rem 0;
-  font-size: 0.88rem;
+.site-nav ul a {
+  font-size: 1.05rem;
+  font-weight: 400;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid transparent;
 }
 
-article table th {
-  text-align: left;
+.site-nav ul a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--sea);
+}
+
+.site-nav ul a[aria-current="page"] {
+  color: var(--ink);
   font-weight: 600;
-  padding: 0.55rem 0.8rem;
-  border-bottom: 2px solid #1B4965;
-  color: #1B4965;
-  font-size: 0.82rem;
-  letter-spacing: 0.02em;
+  border-bottom-color: var(--ink);
 }
 
-article table td {
-  padding: 0.5rem 0.8rem;
-  border-bottom: 1px solid var(--lightgray);
+/* ------------------------------------------------------------
+   Running text
+   ------------------------------------------------------------ */
+.page article {
+  font-size: 1.075rem;
+  line-height: 1.65;
 }
 
-article table tr:hover td {
-  background: rgba(27, 73, 101, 0.04);
-  transition: background 0.15s ease;
+.page article p,
+.page article li,
+.page article td {
+  color: var(--text);
+  hyphens: manual;
 }
 
-/* ============================================================
-   CODE BLOCKS
-   ============================================================ */
-article code {
-  font-size: 0.88em;
-  padding: 0.15em 0.4em;
-  border-radius: 4px;
+.page article p {
+  margin: 0 0 1rem;
 }
 
-article pre {
-  border-radius: 8px;
-  padding: 1rem 1.2rem;
-  margin: 1.2rem 0;
+.page article ul,
+.page article ol {
+  padding-left: 1.25rem;
+  margin: 0 0 1.1rem;
 }
 
-/* ============================================================
-   PAGE TITLE
-   ============================================================ */
-.page-title {
-  font-family: "Fraunces", Georgia, serif;
+.page article li {
+  margin: 0.3rem 0;
+}
+
+.page article strong {
+  color: var(--text);
   font-weight: 600;
-  letter-spacing: -0.02em;
 }
 
-/* ============================================================
-   IMAGES
-   ============================================================ */
-article img {
+/* Lead paragraph directly under the page title */
+.page article h1 + p {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+/* ------------------------------------------------------------
+   Headings
+   ------------------------------------------------------------ */
+.page article h1,
+.page article h2,
+.page article h3 {
+  font-family: var(--headerFont);
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+.page article h1 {
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0 0 0.75rem;
+}
+
+/* Each section starts like a new sheet: a hairline across the column */
+.page article h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 3rem 0 0.9rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.page article h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 2rem 0 0.4rem;
+}
+
+/* Heading anchor icons are a notes-app feature; not needed here */
+.page article a[role="anchor"] {
+  display: none;
+}
+
+/* ------------------------------------------------------------
+   Links
+   ------------------------------------------------------------ */
+.page article a,
+.page article a.internal {
+  color: var(--ink);
+  font-weight: 600;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  line-height: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--sea);
+  text-underline-offset: 0.2em;
+}
+
+.page article a:hover {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
+.page article a .external-icon {
+  display: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+   Figures: drawings sit on white with a hairline frame.
+   A line of italics straight after an image is its caption.
+   ------------------------------------------------------------ */
+.page article img {
+  content-visibility: visible;
+  display: block;
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
+  margin: 1.5rem 0 0.4rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+  background: #ffffff;
 }
 
-/* ============================================================
-   FOOTER
-   ============================================================ */
-footer {
-  border-top: none;
-  padding-top: 1.5rem;
-  margin-top: 3rem;
-  text-align: center;
-  position: relative;
+.page article p > img + em {
+  display: block;
+  transform: none;
+  margin-top: 0.5rem;
+  font-family: var(--headerFont);
+  font-style: normal;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--muted);
 }
 
-footer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 5%;
-  right: 5%;
-  height: 12px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M0,6 C8,6 12,2 20,2 C28,2 30,10 38,10 C46,10 50,2 58,2 C66,2 68,10 76,10 C84,10 88,2 96,2 C104,2 106,10 114,10 C122,10 126,2 134,2 C142,2 144,10 152,10 C160,10 164,2 172,2 C180,2 182,10 190,10 C198,10 200,6 200,6' fill='none' stroke='%231B4965' stroke-width='1.5' stroke-linecap='round' opacity='0.25'/%3E%3C/svg%3E") repeat-x;
-  background-size: 120px 12px;
+/* Home page: the lines plan framed like a drawing sheet border */
+body[data-slug="index"] .page article img {
+  box-sizing: border-box;
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--hairline);
+  outline-offset: 6px;
+  padding: 1.25rem 1rem;
+  margin: 2.25rem 7px 0.4rem;
+  max-width: calc(100% - 14px);
 }
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width: 1100px) {
-  body {
-    padding-left: 60px;
-    padding-right: 60px;
-  }
+body[data-slug="index"] .page article p > img + em {
+  margin-top: 1.1rem;
 }
 
-@media (max-width: 900px) {
-  body {
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  #quartz-root {
-    border-left: none;
-    border-right: none;
-    border-radius: 0;
-    margin-top: 0;
-    margin-bottom: 0;
-    padding: 1rem 1.2rem;
-  }
-
-  .custom-nav {
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding: 0.8rem 0 1rem;
-  }
-
-  .custom-nav a {
-    font-size: 0.82rem;
-  }
+/* ------------------------------------------------------------
+   Tables: hairline grids, like the tables on a drawing
+   ------------------------------------------------------------ */
+.page article div.table-container {
+  margin: 1rem 0 1.5rem;
 }
 
-@media (max-width: 600px) {
-  article h1 { font-size: 1.8rem; }
-  article h2 { font-size: 1.2rem; }
-
-  article {
-    max-width: 100%;
-    padding: 0 0.2rem;
-  }
-
-  .custom-nav {
-    gap: 0.8rem;
-    justify-content: center;
-  }
-
-  .custom-nav a {
-    font-size: 0.78rem;
-    letter-spacing: 0.02em;
-  }
-}
-.dw-bg-layer {
-  will-change: transform;
-  backface-visibility: hidden;
-}
-/* Reduce Quartz internal spacing */
-.page > #quartz-body {
-  padding: 0 1rem;
-}
-
-.sidebar {
+.page article div.table-container > table {
+  border-collapse: collapse;
+  border-radius: 0;
   padding: 0;
+  margin: 0;
+  font-family: var(--headerFont);
+  font-size: 0.98rem;
+  font-variant-numeric: tabular-nums;
 }
 
-article {
-  max-width: 60%;
-  margin: 0 auto;
-  animation: pageFadeIn 0.5s ease both;
+.page article div.table-container > table > * {
+  line-height: 1.35;
 }
 
-/* Graph sidebar - sticky on the right */
-.right.sidebar {
-  display: none !important;
+.page article table th,
+.page article table td {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
 }
 
-
-/* Graph fixed top-right inside the card */
-.graph {
-  position: fixed;
-  top: 2rem;
-  right: calc(120px + 2rem);
-  width: 180px;
-  height: 180px;
-  background: #FFFFFF;
-  border: 1.5px solid #1B4965;
-  border-radius: 12px;
-  padding: 0.5rem;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-  z-index: 10;
-  overflow: hidden;
+.page article table th {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--wash);
 }
 
-.graph > h3 {
-  display: none;
+.page article table tr {
+  border: 0;
 }
 
-@media (max-width: 900px) {
-  .graph {
-    display: none;
-  }
-}
-
-/* Hide the mystery box (likely backlinks or search) */
-.backlinks, .search, .toc, .spacer {
-  display: none !important;
-}
-
-/* Make all h2 underlines wavy instead of straight */
-article h2 {
-  border-bottom: none;
-  padding-bottom: 0.5rem;
-  position: relative;
-}
-
-article h2::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 12px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M0,6 C8,6 12,2 20,2 C28,2 30,10 38,10 C46,10 50,2 58,2 C66,2 68,10 76,10 C84,10 88,2 96,2 C104,2 106,10 114,10 C122,10 126,2 134,2 C142,2 144,10 152,10 C160,10 164,2 172,2 C180,2 182,10 190,10 C198,10 200,6 200,6' fill='none' stroke='%231B4965' stroke-width='1.5' stroke-linecap='round' opacity='0.25'/%3E%3C/svg%3E") repeat-x;
-  background-size: 120px 12px;
-}
-
-/* Make the nav bar bottom line wavy */
-.custom-nav {
-  border-bottom: none;
-  position: relative;
-  padding-bottom: 1.8rem;
-}
-
-.custom-nav::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 5%;
-  right: 5%;
-  height: 12px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M0,6 C8,6 12,2 20,2 C28,2 30,10 38,10 C46,10 50,2 58,2 C66,2 68,10 76,10 C84,10 88,2 96,2 C104,2 106,10 114,10 C122,10 126,2 134,2 C142,2 144,10 152,10 C160,10 164,2 172,2 C180,2 182,10 190,10 C198,10 200,6 200,6' fill='none' stroke='%231B4965' stroke-width='1.5' stroke-linecap='round' opacity='0.25'/%3E%3C/svg%3E") repeat-x;
-  background-size: 120px 12px;
-}
-
-/* Remove any straight line above footer */
-.afterBody > hr, #quartz-body > hr {
-  display: none;
-}
-hr {
-  border: none;
+/* ------------------------------------------------------------
+   Rules, quotes, code
+   ------------------------------------------------------------ */
+.page article hr {
+  height: 0;
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--hairline);
   background: none;
 }
 
-/* Target any stray hr outside article */
-#quartz-body > hr,
-.page > hr,
-div > hr:not(article hr) {
-  display: none !important;
+.page article blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.1rem;
+  border-left: 2px solid var(--ink);
+  background: none;
+  font-style: normal;
+}
+
+.page article code {
+  font-size: 0.88em;
+}
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin: 4rem 0 2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--headerFont);
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.site-footer ul {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ------------------------------------------------------------
+   Phones
+   ------------------------------------------------------------ */
+@media (max-width: 600px) {
+  .page > #quartz-body {
+    padding: 0 1.1rem;
+  }
+
+  .site-nav {
+    padding-top: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  .site-nav ul {
+    gap: 1.25rem;
+  }
+
+  .page article {
+    font-size: 1.05rem;
+  }
+
+  .page article h1 {
+    font-size: 2.2rem;
+  }
+
+  .page article h1 + p {
+    font-size: 1.15rem;
+  }
+
+  .page article h2 {
+    font-size: 1.4rem;
+    margin-top: 2.5rem;
+  }
+
+  body[data-slug="index"] .page article img {
+    padding: 0.6rem 0.4rem;
+    outline-offset: 4px;
+    margin: 1.75rem 5px 0.4rem;
+    max-width: calc(100% - 10px);
+  }
+}
+
+/* A table with an empty header row (used for key/value lists) shows no header */
+.page article table thead tr:not(:has(th:not(:empty))) {
+  display: none;
 }
