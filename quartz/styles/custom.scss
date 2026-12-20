@@ -1084,7 +1084,8 @@ body:has(.jb-world) {
 .fb {
   display: block;
   overflow: hidden;
-  background: #0b0b0b;
+  background: #000000;
+  perspective: 2600px;
   font-family: "Inconsolata", monospace;
 }
 .fb-sr {
@@ -1096,7 +1097,33 @@ body:has(.jb-world) {
   white-space: nowrap;
   margin: 0;
 }
-.fb-board {
+.fb-flip {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.65, 0.05, 0.25, 1);
+}
+.fb.is-back .fb-flip {
+  transform: rotateY(180deg);
+}
+.fb-face {
+  position: absolute;
+  inset: 0;
+  background: #0b0b0b;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.fb-back {
+  transform: rotateY(180deg);
+}
+.fb.is-back .fb-front,
+.fb.is-back .fb-front *,
+.fb:not(.is-back) .fb-back,
+.fb:not(.is-back) .fb-back * {
+  pointer-events: none !important;
+}
+.fb-board,
+.fb-board-back {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1117,11 +1144,13 @@ body:has(.jb-world) {
     pointer-events: all;
     cursor: crosshair;
   }
-  & .fb-trace.is-lit {
+  & .fb-trace.is-lit,
+  & .fb-trace.is-flash {
     stroke: #f3d36b;
     stroke-opacity: 1;
   }
-  & .fb-pad.is-lit {
+  & .fb-pad.is-lit,
+  & .fb-pad.is-flash {
     filter: brightness(1.35) drop-shadow(0 0 3px rgba(243, 211, 107, 0.7));
   }
   & .fb-silk {
@@ -1142,11 +1171,83 @@ body:has(.jb-world) {
   }
   & .fb-glass {
     fill: #9db53a;
+    transition: fill 0.25s;
   }
   & .fb-led {
     fill: #3a3a3a;
     animation: fb-led 2.4s steps(1) infinite;
   }
+  & .fb-cap {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.08s, fill 0.08s;
+  }
+  & .fb-cap.is-down {
+    transform: scale(0.86);
+    fill: #101010;
+  }
+  & .fb-wire {
+    stroke-linecap: round;
+  }
+  & .fb-cable,
+  & .fb-cable-shadow,
+  & .fb-cable-shine {
+    fill: none;
+    stroke-linecap: round;
+  }
+  & .fb-cable {
+    stroke: #262626;
+  }
+  & .fb-cable-shadow {
+    stroke: rgba(0, 0, 0, 0.6);
+    transform: translate(1px, 3px);
+    filter: blur(2px);
+  }
+  & .fb-cable-shine {
+    stroke: rgba(255, 255, 255, 0.13);
+  }
+  & .fb-tag rect {
+    fill: #efe6c8;
+    stroke: #c8b88c;
+  }
+  & .fb-tag text {
+    fill: #4a3e22;
+    font-family: "Inconsolata", monospace;
+    font-weight: 600;
+  }
+  & .fb-sensor {
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.65));
+  }
+  & .fb-pour {
+    fill: #18150d;
+  }
+  & .fb-cut {
+    fill: none;
+    stroke: #0b0b0b;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  & .fb-cut-ring {
+    fill: none;
+    stroke: #0b0b0b;
+  }
+  & .fb-spoke {
+    fill: #18150d;
+  }
+  & .fb-cut-hole {
+    fill: #0b0b0b;
+  }
+  & .fb-sticker {
+    fill: #f2f2ee;
+  }
+  & .fb-sticker-text {
+    fill: #1a1a1a;
+    font-family: "Inconsolata", monospace;
+    font-weight: 600;
+  }
+}
+.fb.is-unlit .fb-glass {
+  fill: #75833d;
 }
 @keyframes fb-led {
   0%,
@@ -1175,6 +1276,7 @@ body:has(.jb-world) {
   color: #1b260a;
   font: 500 var(--fb-lcd-size, 15px) / 1.45 "Inconsolata", monospace;
   text-shadow: 1px 1px 0 rgba(27, 38, 10, 0.16);
+  transition: background 0.25s, color 0.25s;
   &::after {
     content: "";
     position: absolute;
@@ -1189,7 +1291,7 @@ body:has(.jb-world) {
     color: inherit;
     line-height: inherit;
   }
-  & p:last-child::after {
+  & [data-page="about"] p:last-child::after {
     content: "";
     display: inline-block;
     width: 0.55em;
@@ -1203,21 +1305,120 @@ body:has(.jb-world) {
     color: inherit;
   }
 }
+.fb.is-unlit .fb-lcd {
+  background: radial-gradient(ellipse at 50% 45%, #7d8b42 0%, #75833d 60%, #6a7737 100%);
+  color: rgba(27, 38, 10, 0.82);
+}
+.fb-page[hidden] {
+  display: none;
+}
+.fb-wind {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.fb-w-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  & .fb-w-sim {
+    font-weight: 500;
+    font-size: 0.8em;
+    opacity: 0.75;
+  }
+}
+.fb-w-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+.fb-w-nums {
+  flex: 1;
+}
+.fb-w-label {
+  font-size: 0.85em;
+  line-height: 1.2;
+}
+.fb-w-big {
+  font-size: 2.3em;
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 0.15em;
+  & small {
+    font-size: 0.42em;
+    font-weight: 500;
+  }
+}
+.fb-w-dial {
+  height: 100%;
+  max-height: 8.5em;
+  aspect-ratio: 1;
+}
+.fb-w-foot {
+  font-size: 0.85em;
+  white-space: nowrap;
+  & b {
+    font-weight: 700;
+  }
+}
 @keyframes fb-cursor {
   50% {
     opacity: 0;
   }
 }
+.fb-keys {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fb-key {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: transparent;
+  font-size: 1px;
+  cursor: pointer;
+  pointer-events: auto;
+  &:focus-visible {
+    outline: 2px solid var(--jb-focus);
+    outline-offset: 2px;
+  }
+}
+.fb-turn {
+  position: absolute;
+  z-index: 3;
+  right: 2%;
+  top: 54%;
+  padding: 0.15em 0.6em;
+  border: 1px solid rgba(232, 232, 232, 0.55);
+  border-radius: 3px;
+  background: #0b0b0b;
+  color: #e8e8e8;
+  font: 500 12px/1.3 "Inconsolata", monospace;
+  cursor: pointer;
+  &:hover {
+    border-color: #e8e8e8;
+  }
+}
 .fb-projects {
   position: absolute;
+  z-index: 2;
   left: 60%;
   top: 58%;
   right: 2%;
   bottom: 3%;
   border: 1px solid rgba(232, 232, 232, 0.55);
   border-radius: 4px;
+  background: #0b0b0b;
 }
 @media (prefers-reduced-motion: reduce) {
+  .fb-flip {
+    transition: none;
+  }
   .fb-board .fb-led,
   .fb-lcd p:last-child::after {
     animation: none;
@@ -1231,6 +1432,7 @@ body:has(.jb-world) {
     gap: 12px;
     padding: 14px;
     overflow: visible;
+    perspective: none;
     & > * {
       flex: none;
     }
@@ -1245,7 +1447,20 @@ body:has(.jb-world) {
     font-size: 34px;
     font-weight: 500;
   }
-  .fb-board {
+  .fb-flip,
+  .fb-front {
+    position: static;
+    transform: none;
+    background: none;
+  }
+  .fb-front {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .fb-board,
+  .fb-back,
+  .fb-turn {
     display: none;
   }
   .fb-lcd {
@@ -1253,8 +1468,26 @@ body:has(.jb-world) {
     inset: auto;
     width: auto;
     height: auto;
+    min-height: 200px;
     border: 6px solid #2b2e33;
     border-radius: 4px;
+  }
+  .fb-wind {
+    height: 188px;
+  }
+  .fb-keys {
+    position: static;
+    display: flex;
+    gap: 8px;
+    pointer-events: auto;
+  }
+  .fb-key {
+    position: static;
+    flex: 1;
+    padding: 8px;
+    border: 1px solid rgba(232, 232, 232, 0.55);
+    color: #e8e8e8;
+    font: 500 14px/1.2 "Inconsolata", monospace;
   }
   .fb-projects {
     position: relative;
