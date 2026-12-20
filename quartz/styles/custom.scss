@@ -877,13 +877,17 @@ body:has(.jb-world) {
   grid-template-columns:
     36px minmax(0, 45fr) minmax(0, 85fr) minmax(0, 60fr) minmax(0, 60fr) minmax(0, 45fr)
     repeat(6, minmax(0, 65fr));
-  grid-template-rows: 24px repeat(17, minmax(0, 1fr));
+  grid-template-rows: 24px repeat(var(--db-n, 19), minmax(0, 1fr));
   background: #2b2b2b;
   font-size: 13px;
 }
 .db-grid,
 .db-row {
   display: contents;
+}
+.db-row[hidden],
+.db-cell[hidden] {
+  display: none;
 }
 .db-sr {
   position: absolute;
@@ -894,10 +898,9 @@ body:has(.jb-world) {
   white-space: nowrap;
 }
 .db-head,
-.db-cell,
-.db-block {
+.db-cell {
   grid-row: var(--gr) / span var(--rs, 1);
-  grid-column: var(--gc) / span var(--cs, 1);
+  grid-column: var(--gc);
   min-width: 0;
   min-height: 0;
 }
@@ -936,6 +939,16 @@ body:has(.jb-world) {
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;
+    pointer-events: none;
+  }
+  &.is-spill {
+    z-index: 1;
+    & .db-v {
+      flex: none;
+    }
+  }
+  &.is-head {
+    font-weight: 600;
   }
   &.is-num {
     justify-content: flex-end;
@@ -1009,7 +1022,17 @@ body:has(.jb-world) {
 }
 
 .db-block {
+  min-width: 0;
+  min-height: 0;
   background: #000000;
+}
+.db-about {
+  grid-row: 4 / span var(--db-about-rs, 9);
+  grid-column: 7 / span 6;
+}
+.db-projects {
+  grid-row: var(--db-proj-gr, 13) / span var(--db-proj-rs, 8);
+  grid-column: 7 / span 6;
 }
 .db-about {
   overflow: auto;
@@ -1018,6 +1041,7 @@ body:has(.jb-world) {
   line-height: 1.55;
   & p {
     margin: 0 0 12px;
+    line-height: inherit;
   }
   & a {
     color: var(--jb-text);
@@ -1028,18 +1052,23 @@ body:has(.jb-world) {
   .db {
     grid-template-columns:
       30px minmax(0, 45fr) minmax(0, 85fr) minmax(0, 60fr) minmax(0, 60fr) minmax(0, 45fr);
-    grid-template-rows: 22px repeat(17, 34px) auto 420px;
+    grid-template-rows: 22px repeat(var(--db-n, 19), 34px) auto 420px;
   }
   .db-far {
-    display: none;
+    display: none !important;
   }
   .db-about {
-    grid-row: 19;
+    grid-row: var(--db-after, 21);
     grid-column: 1 / -1;
   }
   .db-projects {
-    grid-row: 20;
+    grid-row: var(--db-after2, 22);
     grid-column: 1 / -1;
+  }
+  .db-cell.is-label .db-v {
+    white-space: normal;
+    font-size: 11px;
+    line-height: 1.15;
   }
 }
 

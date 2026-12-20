@@ -2,11 +2,19 @@
 // keys to pick a cell, then type (or double-click, F2, or tap the cell again)
 // to edit. Enter and Tab commit and move on, Escape cancels, Delete clears.
 // A cell starting with = is a formula: + - * / ^, brackets, references such as
-// B7, and SUM, AVERAGE, MIN, MAX, COUNT, ROUND, ABS, SQRT and PI. Nothing is
+// B8, and SUM, AVERAGE, MIN, MAX, COUNT, ROUND, ABS, SQRT and PI. The figures
+// under the title are read-only but formulas can use them. Nothing typed is
 // kept: it is for fun.
+//
+// The sheet keeps Excel's cell proportions: a default column 64 px wide and a
+// row 20 px high. The columns stretch with the window, so the number of rows
+// follows from the height, never fewer than the figures need.
 
 const COLS = "ABCDEFGHIJK"
-const ROWS = 17
+const ROWS = 36 // rows in the page; those below the window are hidden
+const MIN_ROWS = 19
+const EXCEL = 64 / 20
+const PROJECTS_PX = 290 // the stack of projects needs at least this much height
 
 type Err = { err: string }
 type Val = number | string | Err
@@ -216,28 +224,74 @@ function setupSheet(world: HTMLElement) {
 
   const cells = new Map<string, HTMLElement>()
   world.querySelectorAll<HTMLElement>(".db-cell").forEach((el) => cells.set(el.dataset.ref!, el))
+  const rowEls = [...world.querySelectorAll<HTMLElement>(".db-row")].slice(1)
+  const colF = world.querySelector<HTMLElement>('.db-col[data-col="6"]')!
 
-  // Which cell, merged cell or block covers each position.
-  const owner: (string | null)[][] = Array.from({ length: ROWS + 2 }, () => Array(COLS.length + 2).fill(null))
-  const span = (ref: string) => {
-    const el = cells.get(ref)!
-    const p = parseRef(ref)!
-    return { ...p, rows: Number(el.dataset.rows ?? 1), cols: Number(el.dataset.cols ?? 1) }
-  }
-  for (const ref of cells.keys()) {
-    const s = span(ref)
-    for (let r = s.r; r < s.r + s.rows; r++) for (let c = s.c; c < s.c + s.cols; c++) owner[r][c] = ref
-  }
-  world.querySelectorAll<HTMLElement>(".db-block").forEach((el) => {
-    const r0 = Number(el.dataset.r)
-    const c0 = Number(el.dataset.c)
-    for (let r = r0; r < r0 + Number(el.dataset.rows); r++)
-      for (let c = c0; c < c0 + Number(el.dataset.cols); c++) owner[r][c] = "#block"
-  })
-
-  const editable = (ref: string) => cells.has(ref) && !cells.get(ref)!.classList.contains("db-merged")
+  const fixed = (ref: string) => cells.get(ref)?.classList.contains("db-fixed") ?? false
+  const editable = (ref: string) => cells.has(ref) && !fixed(ref)
   const raw = new Map<string, string>()
-  world.querySelectorAll<HTMLElement>(".db-merged").forEach((el) => raw.set(el.dataset.ref!, el.textContent!.trim()))
+  world.querySelectorAll<HTMLElement>(".db-fixed").forEach((el) => raw.set(el.dataset.ref!, el.dataset.v ?? ""))
+
+  const span = (ref: string) => ({ ...parseRef(ref)!, rows: Number(cells.get(ref)!.dataset.rows ?? 1) })
+
+  // How many rows, where the two blocks go, and which cells are left showing.
+  let rows = MIN_ROWS
+  let lastCol = COLS.length
+  let owner: (string | null)[][] = []
+  const layout = () => {
+    const narrow = small.matches
+    lastCol = narrow ? 5 : COLS.length
+    let keep = 0
+    if (!narrow) {
+      const avail = world.clientHeight - 25
+      const target = colF.getBoundingClientRect().width / EXCEL
+      rows = Math.max(MIN_ROWS, Math.min(ROWS, Math.round(avail / (target + 1))))
+      const rowH = (avail - rows) / rows
+      keep = Math.max(5, Math.min(rows - 6, Math.round(Math.max(PROJECTS_PX, 0.4 * avail) / (rowH + 1))))
+    } else rows = MIN_ROWS
+    world.style.setProperty("--db-n", String(rows))
+    world.style.setProperty("--db-about-rs", String(rows - keep - 2))
+    world.style.setProperty("--db-proj-gr", String(rows - keep + 2))
+    world.style.setProperty("--db-proj-rs", String(keep))
+    world.style.setProperty("--db-after", String(rows + 2))
+    world.style.setProperty("--db-after2", String(rows + 3))
+    rowEls.forEach((el, i) => (el.hidden = i + 1 > rows))
+    for (const [ref, el] of cells) {
+      const p = parseRef(ref)!
+      if (p.c > 5 && !el.classList.contains("db-fixed")) el.hidden = !narrow && p.r > 2 && p.r <= rows
+    }
+    owner = Array.from({ length: ROWS + 2 }, () => Array(COLS.length + 2).fill(null))
+    for (const [ref, el] of cells) {
+      const s = span(ref)
+      if (el.hidden || s.r > rows || s.c > lastCol) continue
+      for (let r = s.r; r < s.r + s.rows; r++) owner[r][s.c] = ref
+    }
+    const a = span(active)
+    if (owner[a.r]?.[a.c] !== active) select("A1", false)
+    spill()
+  }
+
+  // Text runs on over empty cells to its right, as in Excel.
+  const spill = () => {
+    for (const [ref, el] of cells) {
+      const v = el.querySelector<HTMLElement>(".db-v")!
+      v.style.maxWidth = ""
+      el.classList.remove("is-spill")
+      if (el.hidden || el.classList.contains("db-merged") || el.classList.contains("is-num")) continue
+      if (el.classList.contains("is-err") || !v.textContent || el.classList.contains("is-editing")) continue
+      const p = parseRef(ref)!
+      let last = el
+      for (let c = p.c + 1; c <= lastCol; c++) {
+        const next = cells.get(refOf(p.r, c))
+        if (!next || next.hidden || fixed(next.dataset.ref!) || raw.get(next.dataset.ref!)) break
+        last = next
+      }
+      if (last === el) continue
+      const width = last.getBoundingClientRect().right - el.getBoundingClientRect().left - 12
+      v.style.maxWidth = `${Math.floor(width)}px`
+      el.classList.add("is-spill")
+    }
+  }
 
   // Work out every cell again; the sheet is small.
   const recompute = () => {
@@ -267,10 +321,11 @@ function setupSheet(world: HTMLElement) {
       el.classList.toggle("is-num", typeof v === "number")
       el.classList.toggle("is-err", isErr(v))
     }
+    spill()
   }
 
   let active = "A1"
-  const select = (ref: string, focus = true) => {
+  function select(ref: string, focus = true) {
     const old = cells.get(active)
     old?.classList.remove("is-active")
     old?.setAttribute("tabindex", "-1")
@@ -282,7 +337,7 @@ function setupSheet(world: HTMLElement) {
     el.setAttribute("tabindex", "0")
     el.setAttribute("aria-selected", "true")
     const s = span(ref)
-    for (let c = s.c; c < s.c + s.cols; c++) world.querySelector(`.db-col[data-col="${c}"]`)?.classList.add("is-on")
+    world.querySelector(`.db-col[data-col="${s.c}"]`)?.classList.add("is-on")
     for (let r = s.r; r < s.r + s.rows; r++) world.querySelector(`.db-rowh[data-row="${r}"]`)?.classList.add("is-on")
     if (focus) el.focus({ preventScroll: !small.matches })
   }
@@ -290,11 +345,10 @@ function setupSheet(world: HTMLElement) {
   const move = (dr: number, dc: number) => {
     const s = span(active)
     const r = dr > 0 ? s.r + s.rows : dr < 0 ? s.r - 1 : s.r
-    const c = dc > 0 ? s.c + s.cols : dc < 0 ? s.c - 1 : s.c
-    const last = small.matches ? 5 : COLS.length
-    if (r < 1 || r > ROWS || c < 1 || c > last) return
+    const c = s.c + dc
+    if (r < 1 || r > rows || c < 1 || c > lastCol) return
     const next = owner[r][c]
-    if (next && next !== "#block") select(next)
+    if (next) select(next)
   }
 
   let editing: string | null = null
@@ -308,6 +362,7 @@ function setupSheet(world: HTMLElement) {
     editor.value = start ?? raw.get(ref) ?? ""
     editor.hidden = false
     cells.get(ref)!.classList.add("is-editing")
+    spill()
     editor.focus({ preventScroll: true })
     editor.setSelectionRange(editor.value.length, editor.value.length)
   }
@@ -315,14 +370,14 @@ function setupSheet(world: HTMLElement) {
     if (!editing) return
     const ref = editing
     editing = null
+    cells.get(ref)!.classList.remove("is-editing")
+    editor.hidden = true
     if (keep) {
       const v = editor.value.slice(0, 200)
       if (v.trim() === "") raw.delete(ref)
       else raw.set(ref, v)
-      recompute()
     }
-    cells.get(ref)!.classList.remove("is-editing")
-    editor.hidden = true
+    recompute()
   }
 
   const ac = new AbortController()
@@ -421,8 +476,19 @@ function setupSheet(world: HTMLElement) {
     recompute()
   })
 
-  window.addCleanup(() => ac.abort())
+  let frame = 0
+  const ro = new ResizeObserver(() => {
+    cancelAnimationFrame(frame)
+    frame = requestAnimationFrame(layout)
+  })
+  ro.observe(world)
+  window.addCleanup(() => {
+    ac.abort()
+    ro.disconnect()
+    cancelAnimationFrame(frame)
+  })
   select("A1", false)
+  layout()
 }
 
 document.addEventListener("nav", () => {
