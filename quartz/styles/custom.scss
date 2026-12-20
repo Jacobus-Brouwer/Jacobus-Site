@@ -730,6 +730,13 @@ body:has(.jb-world) {
     display: block;
   }
 }
+.ch-plots {
+  grid-area: plots;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-height: 0;
+}
 .ch-plot {
   flex: 1;
   min-height: 0;
