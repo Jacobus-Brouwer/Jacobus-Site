@@ -445,9 +445,8 @@ function draw(world: HTMLElement) {
     [4, 4],
     [4, Hm - 4],
   ].forEach(([x, y]) => {
-    add(`<circle cx="${f(x * s)}" cy="${f(y * s)}" r="${f(3.2 * s)}" fill="${PAD}"/>`)
-    add(`<circle cx="${f(x * s)}" cy="${f(y * s)}" r="${f(2.75 * s)}" fill="url(#fb-screw)" stroke="#6d7279" stroke-width="${f(0.12 * s)}"/>`)
-    add(`<g transform="rotate(18 ${f(x * s)} ${f(y * s)})" stroke="#3a3e44" stroke-width="${f(0.55 * s)}" stroke-linecap="round"><line x1="${f((x - 1.25) * s)}" y1="${f(y * s)}" x2="${f((x + 1.25) * s)}" y2="${f(y * s)}"/><line x1="${f(x * s)}" y1="${f((y - 1.25) * s)}" x2="${f(x * s)}" y2="${f((y + 1.25) * s)}"/></g>`)
+    add(`<circle cx="${f(x * s)}" cy="${f(y * s)}" r="${f(2.6 * s)}" fill="${PAD}"/>`)
+    add(`<circle cx="${f(x * s)}" cy="${f(y * s)}" r="${f(1.6 * s)}" fill="${DRILL}"/>`)
   })
 
   // ---------------------------------------------------------------- silkscreen
@@ -463,9 +462,7 @@ function draw(world: HTMLElement) {
   silk(projL, projT - 0.7, "PROJECTS", 1.2)
 
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`)
-  svg.innerHTML =
-    `<defs><radialGradient id="fb-screw" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e6e9ed"/><stop offset="1" stop-color="#8b9097"/></radialGradient></defs>` +
-    out.join("")
+  svg.innerHTML = out.join("")
 
   // The projects stack sits in a silkscreened outline at the bottom right.
   proj.style.cssText = `left:${f(projL * s)}px;top:${f(projT * s)}px;width:${f((Wm - 2.5 - projL) * s)}px;height:${f(H - 2.5 * s - projT * s)}px`
