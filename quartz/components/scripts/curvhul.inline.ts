@@ -1,4 +1,4 @@
-// The working piece of CurvHul on its page. A section is drawn from a chain of
+// The CurvHul page. Its working piece of CurvHul: half a section drawn from a chain of
 // curvature kappa(s), piecewise linear between control points along the girth
 // s. Integrating once gives the angle phi(s); integrating cos and sin of phi
 // gives the shape. kappa'(s) is the slope of each straight piece of kappa.
@@ -127,23 +127,23 @@ function setup(world: HTMLElement) {
     const m = solve(pts)
     const n = m.s.length - 1
 
-    // The section, both halves, keel at the bottom centre, with its curvature comb.
+    // Half a section, keel at the bottom left on the centreline, with its curvature comb.
     clear(sectionSvg)
     const r = sectionSvg.getBoundingClientRect()
     const w = Math.max(40, r.width)
     const h = Math.max(40, r.height)
     sectionSvg.setAttribute("viewBox", `0 0 ${w} ${h}`)
-    const xMax = Math.max(...m.x.map(Math.abs), 0.1)
+    const xMin = Math.min(...m.x, 0)
+    const xMax = Math.max(...m.x, 0.1)
     const yMin = Math.min(...m.y, 0)
     const yMax = Math.max(...m.y, 0.1)
-    const pad = 16
-    const sc = Math.min((w / 2 - pad) / xMax, (h - 2 * pad) / (yMax - yMin))
-    const cx = w / 2
+    const pad = 28
+    const sc = Math.min((w - 2 * pad) / (xMax - xMin), (h - 2 * pad) / (yMax - yMin))
+    const left = pad + (w - 2 * pad - (xMax - xMin) * sc) / 2 - xMin * sc
     const base = h - pad + yMin * sc
-    const X = (v: number) => cx + v * sc
+    const X = (v: number) => left + v * sc
     const Y = (v: number) => base - v * sc
-    el(sectionSvg, "line", { x1: cx, x2: cx, y1: 6, y2: h - 6, stroke: "#2c2c2c", "stroke-dasharray": "3 4" })
-    el(sectionSvg, "path", { d: line(m.x.map((v) => cx - v * sc), m.y.map(Y)), fill: "none", stroke: "#3a3a3a", "stroke-width": 1.4 })
+    el(sectionSvg, "line", { x1: X(0), x2: X(0), y1: 6, y2: h - 6, stroke: "#2c2c2c", "stroke-dasharray": "3 4" })
     const kAbs = Math.max(...m.k.map(Math.abs), 0.1)
     const combLen = 36
     const tips: [number, number][] = []
@@ -296,7 +296,152 @@ function setup(world: HTMLElement) {
   draw()
 }
 
+
+// The line field across the top of the page. The first line has two or three
+// small defects. Each line after follows the last at a small gap, never
+// closer than a minimum, slightly exaggerating the bends it follows and adding
+// a tiny wobble of its own: the defects grow, spread and crowd into each other.
+function random(seed: number) {
+  let a = seed
+  return () => {
+    a |= 0
+    a = (a + 0x6d2b79f5) | 0
+    let t = Math.imul(a ^ (a >>> 15), 1 | a)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function smooth(v: Float64Array, r: number) {
+  const n = v.length
+  const out = new Float64Array(n)
+  let sum = 0
+  let count = 0
+  for (let i = 0; i < Math.min(n, r); i++) {
+    sum += v[i]
+    count++
+  }
+  for (let i = 0; i < n; i++) {
+    if (i + r < n) {
+      sum += v[i + r]
+      count++
+    }
+    if (i - r - 1 >= 0) {
+      sum -= v[i - r - 1]
+      count--
+    }
+    out[i] = sum / count
+  }
+  return out
+}
+
+function growLines(W: number, H: number, seed: number) {
+  const step = 2
+  const gap = 10
+  const minGap = 3
+  const grow = 0.03
+  const wobble = 0.36
+  const rand = random(seed)
+  const n = Math.ceil((H + 60) / step)
+  const ys = Array.from({ length: n }, (_, i) => -30 + i * step)
+  const first = new Float64Array(n).fill(12)
+  const defects = 2 + Math.floor(rand() * 2)
+  for (let d = 0; d < defects; d++) {
+    const yc = 30 + rand() * (H - 60)
+    const width = 5 + rand() * 9
+    const a = (rand() < 0.5 ? -1 : 1) * (2.5 + rand() * 3)
+    for (let i = 0; i < n; i++) first[i] += a * Math.exp(-(((ys[i] - yc) / width) ** 2))
+  }
+  const lines = [first]
+  while (lines.length < 400) {
+    const prev = lines[lines.length - 1]
+    const base = smooth(prev, 40)
+    const bend = smooth(prev.map((v, i) => v - base[i]), 2)
+    const noise = smooth(smooth(new Float64Array(n).map(() => rand() * 2 - 1), 6), 6)
+    const next = new Float64Array(n)
+    let leftmost = Infinity
+    for (let i = 0; i < n; i++) {
+      next[i] = Math.max(prev[i] + minGap, prev[i] + gap + grow * bend[i] + wobble * noise[i])
+      if (ys[i] > 0 && ys[i] < H) leftmost = Math.min(leftmost, next[i])
+    }
+    lines.push(next)
+    if (leftmost > W + 10) break
+  }
+  return { ys, lines, defects }
+}
+
+function setupLines(world: HTMLElement) {
+  const canvas = world.querySelector<HTMLCanvasElement>("[data-ch-lines]")
+  const caption = world.querySelector<HTMLElement>("[data-ch-lines-caption]")
+  const again = world.querySelector<HTMLButtonElement>("[data-ch-again]")
+  if (!canvas) return
+  const words = ["", "one", "two", "three"]
+  let seed = 3
+  let raf = 0
+  let resizeTimer = 0
+
+  const draw = (animate: boolean) => {
+    cancelAnimationFrame(raf)
+    const r = canvas.getBoundingClientRect()
+    if (r.width < 2 || r.height < 2) return
+    const dpr = window.devicePixelRatio || 1
+    canvas.width = Math.round(r.width * dpr)
+    canvas.height = Math.round(r.height * dpr)
+    const ctx = canvas.getContext("2d")!
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.clearRect(0, 0, r.width, r.height)
+    ctx.strokeStyle = "rgba(239, 239, 239, 0.8)"
+    ctx.lineWidth = 1
+    ctx.lineJoin = "round"
+    const { ys, lines, defects } = growLines(r.width, r.height, seed)
+    if (caption) {
+      caption.textContent = `One line with ${words[defects]} small defects. Every line after follows the last as closely as it can without crossing it, and the defects grow.`
+    }
+    const stroke = (x: Float64Array) => {
+      ctx.beginPath()
+      for (let i = 0; i < ys.length; i++) {
+        if (i) ctx.lineTo(x[i], ys[i])
+        else ctx.moveTo(x[i], ys[i])
+      }
+      ctx.stroke()
+    }
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (!animate || still) {
+      for (const x of lines) stroke(x)
+      return
+    }
+    // Draw them one after another, the way they were made.
+    const perFrame = Math.max(1, Math.ceil(lines.length / 110))
+    let k = 0
+    const frame = () => {
+      for (let j = 0; j < perFrame && k < lines.length; j++, k++) stroke(lines[k])
+      if (k < lines.length) raf = requestAnimationFrame(frame)
+    }
+    raf = requestAnimationFrame(frame)
+  }
+
+  const redraw = () => {
+    seed = Math.floor(Math.random() * 1e9)
+    draw(true)
+  }
+  again?.addEventListener("click", redraw)
+  const ro = new ResizeObserver(() => {
+    window.clearTimeout(resizeTimer)
+    resizeTimer = window.setTimeout(() => draw(false), 150)
+  })
+  ro.observe(canvas)
+  window.addCleanup(() => {
+    cancelAnimationFrame(raf)
+    window.clearTimeout(resizeTimer)
+    again?.removeEventListener("click", redraw)
+    ro.disconnect()
+  })
+  draw(true)
+}
+
 document.addEventListener("nav", () => {
   const world = document.querySelector<HTMLElement>(".jb-world.ch")
-  if (world) setup(world)
+  if (!world) return
+  setup(world)
+  setupLines(world)
 })

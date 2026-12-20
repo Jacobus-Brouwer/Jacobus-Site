@@ -7,10 +7,11 @@ import { Stack, cardsFromPages } from "./cards"
 import script from "./scripts/curvhul.inline"
 
 // The CurvHul page (front matter `world: curvhul`). Down the left, a small
-// working piece of CurvHul: one hull section drawn from a chain of curvature,
+// working piece of CurvHul: half a hull section drawn from a chain of curvature,
 // with its angle (phi), curvature (kappa, draggable) and kappa' underneath.
-// Across the top, the line field from tools/curvhul_lines.py. Below it, the
-// title, the page's own text, and the projects stack.
+// Across the top, a field of lines grown from one slightly flawed line (drawn
+// by scripts/curvhul.inline.ts). Below it, the title in Jacobus's handwriting,
+// the page's own text, and the stack of the other projects.
 export default (() => {
   const CurvHulWorld: QuartzComponent = ({ fileData, allFiles, tree }: QuartzComponentProps) => {
     if ((fileData.frontmatter as any)?.world !== "curvhul") return null
@@ -22,15 +23,22 @@ export default (() => {
         <div class="jb-cell ch-section">
           <span class="ch-label">Section</span>
           <span class="ch-readout" data-ch-readout></span>
-          <svg class="ch-svg" data-ch="section" role="img" aria-label="A hull section drawn from the curvature below, with its curvature comb"></svg>
+          <svg class="ch-svg" data-ch="section" role="img" aria-label="Half a hull section, drawn from the curvature below, with its curvature comb"></svg>
         </div>
         <div class="jb-cell ch-hero">
-          <img
-            src={joinSegments(root, "static/curvhul-lines.svg")}
-            alt="Sixty-two vertical lines. Each copies the one before it and adds small new bends, so they grow wavier from left to right."
-          />
+          <canvas
+            data-ch-lines
+            role="img"
+            aria-label="Rows of vertical lines. The first has a few small defects; each line after follows the last as closely as it can without crossing it, so the defects grow and run into each other."
+          ></canvas>
           <span class="ch-caption">
-            One line, copied sixty-two times. Each copy keeps the last one's bends and adds its own.
+            <span data-ch-lines-caption>
+              One line with a few small defects. Every line after follows the last as closely as it
+              can without crossing it, and the defects grow.
+            </span>
+            <button type="button" class="ch-again" data-ch-again>
+              Draw again
+            </button>
           </span>
         </div>
         <div class="ch-plots">
@@ -50,7 +58,9 @@ export default (() => {
             <svg class="ch-svg" data-ch="kdash" role="img" aria-label="Rate of change of curvature along the girth"></svg>
           </div>
         </div>
-        <h1 class="jb-cell ch-title">{fileData.frontmatter?.title}</h1>
+        <h1 class="jb-cell ch-title">
+          <img src={joinSegments(root, "static/curvhul-title.svg")} alt={String(fileData.frontmatter?.title ?? "CurvHul")} />
+        </h1>
         <div class="jb-cell ch-about">{about}</div>
         <div class="jb-cell jb-box ch-projects">
           <Stack id="projects" name="Projects" cards={cardsFromPages(allFiles, current, "projects")} root={root} />

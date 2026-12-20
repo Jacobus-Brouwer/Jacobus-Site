@@ -15,6 +15,6 @@ card:
 ---
 A parametric hull modeller, written in Python. Every line of the hull is drawn from its curvature: you set how sharply it bends along its length, and the shape follows.
 
-The section and the graphs beside it are a small working piece of it: one section, drawn from a chain of curvature, κ. Drag a point on κ and the section, its angle φ and the rate of change κ′ all redraw.
+The section and the graphs beside it are a small working piece of it: half a section, drawn from a chain of curvature, κ. Drag a point on κ and the section, its angle φ and the rate of change κ′ all redraw.
 
 The full page is in progress.

@@ -137,16 +137,20 @@ export function Stack({ id, cards, root, name }: { id: string; cards: Card[]; ro
 
 // The cards for one stack ("projects" or "boats"), from the `card` block in
 // each page's front matter under content/projects/, in `position` order.
-// The card for the page being viewed, if it is in the stack, opens first.
+// The page being viewed is left out: you are already there.
 export function cardsFromPages(allFiles: QuartzPluginData[], current: FullSlug, stack: string): Card[] {
   return allFiles
-    .filter((f) => f.slug?.startsWith("projects/") && (f.frontmatter as any)?.card?.stack === stack)
+    .filter(
+      (f) =>
+        f.slug !== current &&
+        f.slug?.startsWith("projects/") &&
+        (f.frontmatter as any)?.card?.stack === stack,
+    )
     .map((f) => {
       const card = (f.frontmatter as any).card as Card
-      const here = f.slug === current
       return {
         ...card,
-        open: current.startsWith("projects/") ? here : card.open,
+        open: current.startsWith("projects/") ? false : card.open,
         label: card.label ?? (f.frontmatter?.title as string),
         href: resolveRelative(current, f.slug as FullSlug),
       }
