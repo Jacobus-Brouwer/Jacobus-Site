@@ -15,8 +15,9 @@ sheet:
   title: Model Yacht Linesplan
   cad:
     fp: 2786.5
+    st0: 2786.5
+    st10: 619
     mmpx: 0.3045
-    station: 66
     base: 567
     cl: 1016
     split: 689

@@ -18,10 +18,11 @@ import script from "./scripts/sheet.inline"
 //     drawing, alt          the drawing, in quartz/static
 //     logo, logoAlt         the title block's logo, in quartz/static
 //     issued, drawn, number, scale, title
-//     cad: fp, mmpx, station, base, cl, split, plan
-//         in the drawing's own pixels: x of station 0, mm per pixel,
-//         station spacing in mm, y of the baseline, y of the centreline in
-//         plan, y between profile and plan, y of the plan's lower edge
+//     cad: fp, st0, st10, mmpx, base, cl, split, plan
+//         in the drawing's own pixels: x of the forward perpendicular, of
+//         station 0 and of station 10, mm per pixel, y of the baseline, y of
+//         the centreline in plan, y between profile and plan, y of the
+//         plan's lower edge
 type Sheet = {
   drawing: string
   alt?: string
@@ -61,7 +62,8 @@ export default (() => {
               alt={sheet.alt ?? ""}
               data-fp={cad.fp}
               data-mmpx={cad.mmpx}
-              data-station={cad.station}
+              data-st0={cad.st0}
+              data-st10={cad.st10}
               data-base={cad.base}
               data-cl={cad.cl}
               data-split={cad.split}

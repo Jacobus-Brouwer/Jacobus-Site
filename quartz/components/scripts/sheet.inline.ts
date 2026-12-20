@@ -44,7 +44,7 @@ function setupDrawingSheet(world: HTMLElement) {
     const py = (ly - b.y) / b.k
     const mm = n("mmpx")
     const x = (n("fp") - px) * mm
-    const st = x / n("station")
+    const st = ((px - n("st0")) / (n("st10") - n("st0"))) * 10
     let text = `ST ${st.toFixed(1)}   x ${x.toFixed(0)} mm aft of FP`
     if (py < n("split")) text += `   z ${((n("base") - py) * mm).toFixed(0)} mm above base`
     else if (py < n("plan")) text += `   y ${(Math.abs(n("cl") - py) * mm).toFixed(0)} mm off CL`

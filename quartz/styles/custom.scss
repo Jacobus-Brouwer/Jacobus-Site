@@ -1631,6 +1631,16 @@ body:has(.jb-world) {
     font-size: 13px;
   }
 }
+@media (max-width: 1100px) and (min-width: 761px) {
+  .sh-about {
+    padding: 12px 14px;
+    font-size: 12.5px !important;
+    line-height: 1.42 !important;
+    & p {
+      margin-bottom: 10px;
+    }
+  }
+}
 @media (max-height: 780px) and (min-width: 761px) {
   .sh-about {
     font-size: 13px;
