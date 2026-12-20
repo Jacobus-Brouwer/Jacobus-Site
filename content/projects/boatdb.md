@@ -2,6 +2,7 @@
 title: BoatDB
 year: 2026
 order: 85
+world: boatdb
 description: A database of sailing yachts and their rating certificates, built for parametric studies, and what it shows in aggregate.
 card:
   stack: projects
@@ -15,8 +16,6 @@ card:
     - A database of boats and their rating certificates, and what it shows in aggregate.
     - "[Key findings to come]"
 ---
-# BoatDB
-
 A database of sailing yachts and their rating certificates, built for parametric studies.
 
 Key findings from it are on the way.
