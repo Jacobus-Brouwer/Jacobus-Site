@@ -2,9 +2,16 @@
 title: 9.15 m Racing Yacht
 year: 2026
 order: 80
-tileText: "9.15 m"
-note: Concept
 description: A 9.15 m inshore and coastal racing yacht for ORC and IRC, designed backwards from its requirements, and the design pipeline behind it.
+card:
+  stack: boats
+  position: 1
+  label: 9.15 m
+  meta: Concept
+  face: big
+  big: 9.15 m
+  lines:
+    - A concept for an inshore and coastal racing yacht, designed backwards from its requirements.
 ---
 # 9.15 m Racing Yacht
 

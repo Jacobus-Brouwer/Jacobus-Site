@@ -2,8 +2,13 @@
 title: Firebrand Instruments
 year: 2026
 order: 55
-tileText: "Sensor network"
 description: Co-founder of Firebrand Instruments, a maritime instruments company developing a modular sensor network built on Raspberry Pi Pico microcontrollers.
+card:
+  stack: projects
+  position: 4
+  label: Firebrand Instruments
+  meta: Electronics
+  face: pcb
 ---
 # Firebrand Instruments
 

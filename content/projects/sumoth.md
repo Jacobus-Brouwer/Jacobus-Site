@@ -2,8 +2,15 @@
 title: SuMoth Challenge
 year: 2026–27
 order: 70
-tile: sumoth.jpg
 description: University of Southampton SuMoth team, designing and building a more sustainable foiling Moth.
+card:
+  stack: projects
+  position: 5
+  label: SuMoth
+  meta: Manufacturing
+  face: photo
+  image: sumoth-boat.jpg
+  frame: "#e2bf2a"
 ---
 # SuMoth Challenge
 

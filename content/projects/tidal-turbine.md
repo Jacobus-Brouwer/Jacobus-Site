@@ -2,8 +2,16 @@
 title: Floating Tidal Turbine
 year: 2026–27
 order: 60
-tile: tidal.png
 description: Group design project, a floating tidal turbine based on Magallanes Renovables' designs, sited in the Faroe Islands.
+card:
+  stack: projects
+  position: 6
+  label: Tidal turbine
+  meta: Group design
+  face: tint
+  image: tidal-concept.jpg
+  tint: "#0e3a52"
+  pad: 10
 ---
 # Floating Tidal Turbine
 

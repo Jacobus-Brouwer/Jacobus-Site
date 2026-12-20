@@ -2,9 +2,15 @@
 title: Dory
 year: 2025
 order: 10
-tile: dory.png
-note: First design
 description: My first design, a 5.21 m dory, from parametric study to lines plan.
+card:
+  stack: boats
+  position: 3
+  label: Dory
+  meta: First design
+  face: drawing
+  image: dory-lines-plan.png
+  pad: 14
 ---
 # Dory
 

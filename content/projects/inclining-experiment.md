@@ -2,8 +2,15 @@
 title: Inclining Experiment
 year: 2026
 order: 30
-tile: inclining.png
 description: Transverse stability of a box catamaran model by the inclining method, with solid ballast and with free surface.
+card:
+  stack: projects
+  position: 7
+  label: Inclining experiment
+  meta: Naval architecture
+  face: drawing
+  image: projects/tiles/inclining.png
+  pad: 8
 ---
 # Inclining Experiment
 

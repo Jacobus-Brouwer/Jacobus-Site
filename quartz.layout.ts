@@ -2,27 +2,19 @@ import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
 // @ts-ignore
-import SiteNav from "./quartz/components/SiteNav"
+import Frame from "./quartz/components/Frame"
 // @ts-ignore
-import SiteFooter from "./quartz/components/SiteFooter"
+import HomeGrid from "./quartz/components/HomeGrid"
 // @ts-ignore
-import ProjectGrid from "./quartz/components/ProjectGrid"
+import Empty from "./quartz/components/Empty"
 
-// The animated wave background (DoodleWaves) and the graph view were removed
-// for a cleaner portfolio. To bring the waves back, import
-// "./quartz/components/DoodleWaves" and add DoodleWaves() to afterBody.
-
+// Every page sits inside the frame (top row and left rail). The home page is
+// drawn by HomeGrid; other pages show their content inside the frame.
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  header: [SiteNav()],
-  afterBody: [ProjectGrid()],
-  footer: SiteFooter({
-    links: {
-      LinkedIn: "https://www.linkedin.com/in/jacobus-brouwer-65a503207/",
-      GitHub: "https://github.com/Jacobus-Brouwer",
-      Email: "mailto:henrybrouwer0@gmail.com",
-    },
-  }),
+  header: [Frame()],
+  afterBody: [HomeGrid()],
+  footer: Empty(),
 }
 
 export const defaultContentPageLayout: PageLayout = {

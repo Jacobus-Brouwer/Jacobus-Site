@@ -1,616 +1,680 @@
 @use "./base.scss";
 
 /*
- * Jacobus Brouwer: portfolio styles
+ * Jacobus Brouwer
  *
- * Modelled on a design office's project catalogue: a grid of uniform
- * drawings, newest first; each project page opens with its particulars
- * beside the lead drawing. Archivo Narrow (condensed, technical lettering)
- * for titles, labels and tables; Archivo for running text; navy ink.
+ * Every page sits in a frame after Martin Foucaut's site: true-black cells
+ * with rounded tops, separated by 1px grey lines. Inconsolata throughout.
+ * The home page is a collage of card stacks that turn like a rolodex.
  */
 
+@font-face {
+  font-family: "Inconsolata";
+  src: url("./static/fonts/inconsolata.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 50% 200%;
+  font-display: swap;
+}
+
 :root {
-  --ink: #1b4965;
-  --text: #1e2a33;
-  --muted: #5c6c77;
-  --hairline: #d3dde3;
-  --wash: #f3f7f9;
-  --sea: #5fa8d3;
-  --wide: 72rem;
-  --measure: 44rem;
+  --jb-line: #696969;
+  --jb-cell: #000000;
+  --jb-empty: #242424;
+  --jb-text: #efefef;
+  --jb-muted: #8a8a8a;
+  --jb-card-line: #4f4f4f;
+  --jb-active: #262626;
+  --jb-active-line: #8a8a8a;
+  --jb-active-meta: #b5b5b5;
+  --jb-hover: #121212;
+  --jb-round: 6px 6px 0 0;
+  --jb-top: 32px; /* top row, 30px, plus its 1px lines */
+  --jb-left: 32px; /* rail, 30px, plus its 1px lines */
+  --jb-focus: #6fa8ff;
+  color-scheme: dark;
 }
 
-html {
-  color-scheme: light;
-}
-
+html,
 body {
-  background: #ffffff;
-  color: var(--text);
+  background: var(--jb-line);
+  color: var(--jb-text);
+  font-family: "Inconsolata", ui-monospace, monospace;
 }
 
-/* ------------------------------------------------------------
-   Page frame: one wide column, no sidebars
-   ------------------------------------------------------------ */
-.page {
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--jb-focus);
+  outline-offset: -2px;
+}
+
+/* Quartz's own page grid steps aside: the frame and the pages draw the layout. */
+#quartz-root.page {
   max-width: none;
+  margin: 0;
+  padding: 0;
 }
-
-.page > #quartz-body {
+#quartz-root.page > #quartz-body {
   display: block;
-  max-width: calc(var(--wide) + 4rem);
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-.page > #quartz-body .sidebar {
-  display: none;
-}
-
-.page > #quartz-body .center,
-.page > #quartz-body footer {
-  max-width: 100%;
-  min-width: 0;
+  padding: 0;
   margin: 0;
+  & .sidebar,
+  & footer,
+  & .center > hr {
+    display: none;
+  }
+  & .page-footer {
+    margin: 0;
+  }
+  & .page-header {
+    margin: 0;
+    padding: 0;
+  }
 }
-
-.page > #quartz-body .page-header {
-  margin: 0;
-}
-
-.page > #quartz-body .center > hr,
-.page-footer:empty {
-  display: none;
-}
-
-.page > #quartz-body .page-footer {
-  margin-top: 0;
-}
-
-/* ------------------------------------------------------------
-   Navigation
-   ------------------------------------------------------------ */
 .page-header header {
-  display: block;
   margin: 0;
+  padding: 0;
+  height: 0;
 }
 
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding: 1.75rem 0 0.9rem;
-  margin-bottom: 3rem;
-  border-bottom: 1px solid var(--ink);
-  font-family: var(--headerFont);
+/* ---------- The frame ---------- */
+
+.jb-cell {
+  background: var(--jb-cell);
+  border-radius: var(--jb-round);
+  color: var(--jb-text);
+  margin: 0;
+  box-sizing: border-box;
 }
 
-.site-nav a {
-  color: var(--text);
+.jb-top a,
+.jb-rail a {
   text-decoration: none;
-  background: none;
 }
-
-.site-nav .site-name {
-  color: var(--ink);
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
-.site-nav ul {
-  display: flex;
-  gap: 1.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-nav ul a {
-  font-size: 1.05rem;
-  padding-bottom: 0.15rem;
-  border-bottom: 2px solid transparent;
-}
-
-.site-nav ul a:hover {
-  color: var(--ink);
-  border-bottom-color: var(--sea);
-}
-
-.site-nav ul a[aria-current="page"] {
-  color: var(--ink);
-  font-weight: 600;
-  border-bottom-color: var(--ink);
-}
-
-/* ------------------------------------------------------------
-   Text
-   ------------------------------------------------------------ */
-.page article {
-  font-size: 1.0625rem;
-  line-height: 1.65;
-}
-
-.page article p,
-.page article li,
-.page article td {
-  color: var(--text);
-  hyphens: manual;
-}
-
-.page article > p,
-.page article > ul,
-.page article > ol,
-.page article > h2,
-.page article > h3,
-.page article > blockquote,
-.page article > div.table-container {
-  max-width: var(--measure);
-}
-
-.page article p {
-  margin: 0 0 1rem;
-}
-
-.page article ul,
-.page article ol {
-  padding-left: 1.25rem;
-  margin: 0 0 1.1rem;
-}
-
-.page article li {
-  margin: 0.3rem 0;
-}
-
-.page article strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
-/* ------------------------------------------------------------
-   Headings: project titles set like a design office's catalogue
-   ------------------------------------------------------------ */
-.page article h1,
-.page article h2,
-.page article h3 {
-  font-family: var(--headerFont);
-  color: var(--ink);
-}
-
-.page article h1 {
-  font-size: 3.2rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  margin: 0 0 1rem;
-}
-
-.page article h1 + p {
-  font-size: 1.2rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.page article h2 {
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.15;
-  margin: 3rem 0 0.9rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--hairline);
-}
-
-.page article h3 {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin: 2rem 0 0.35rem;
-}
-
-.page article a[role="anchor"] {
-  display: none;
-}
-
-/* Home: centred title above the grid */
-body[data-slug="index"] .page article {
-  text-align: center;
-}
-
-body[data-slug="index"] .page article > p {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ------------------------------------------------------------
-   Links
-   ------------------------------------------------------------ */
-.page article a,
-.page article a.internal {
-  color: var(--ink);
-  font-weight: 600;
-  background: none;
-  padding: 0;
-  border-radius: 0;
-  line-height: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--sea);
-  text-underline-offset: 0.2em;
-}
-
-.page article a:hover {
-  text-decoration-thickness: 2px;
-}
-
-.page article a .external-icon {
-  display: none;
-}
-
-a:focus-visible {
-  outline: 2px solid var(--sea);
-  outline-offset: 3px;
-}
-
-/* ------------------------------------------------------------
-   Project grid (home)
-   ------------------------------------------------------------ */
-.project-grid {
+.jb-top {
+  position: fixed;
+  z-index: 50;
+  top: 1px;
+  left: 1px;
+  right: 1px;
+  height: 30px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3.5rem 2.75rem;
-  margin: 1rem 0 2rem;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: 30px repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  & .jb-cell {
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  & .jb-corner {
+    padding: 0;
+  }
+  & .jb-group {
+    color: var(--jb-muted);
+    &:hover {
+      color: var(--jb-text);
+    }
+  }
+  & .jb-time-top {
+    display: none;
+  }
+}
+html[data-jb-filter="projects"] .jb-group[data-group="projects"],
+html[data-jb-filter="boats"] .jb-group[data-group="boats"],
+html[data-jb-filter="other"] .jb-group[data-group="other"] {
+  color: var(--jb-text);
 }
 
-.project-grid li {
-  margin: 0;
-}
-
-.project-tile {
+.jb-rail {
+  position: fixed;
+  z-index: 50;
+  top: var(--jb-top);
+  left: 1px;
+  bottom: 1px;
+  width: 30px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  text-decoration: none;
-  color: var(--text);
-  font-family: var(--headerFont);
+  gap: 1px;
+  & .jb-cell {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    border-radius: 0 0 6px 6px; /* the rail is turned over, so these are its tops */
+    font-size: 12px;
+    color: var(--jb-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  & a.jb-cell:hover {
+    color: var(--jb-text);
+  }
 }
 
-.tile-media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  margin-bottom: 1rem;
-  overflow: hidden;
-}
+/* ---------- Pages other than home: content inside the frame ---------- */
 
-.tile-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-}
-
-.tile-text {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  padding: 1.5rem;
-  box-sizing: border-box;
-  background: var(--wash);
-  color: var(--ink);
-  font-size: 2.4rem;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-.tile-year {
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.tile-name {
-  margin-top: 0.15rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.tile-note {
-  margin-top: 0.1rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.project-tile:hover .tile-name {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--sea);
-  text-underline-offset: 0.25em;
-}
-
-/* ------------------------------------------------------------
-   Project page head: particulars beside the lead drawing
-   ------------------------------------------------------------ */
-.project-head {
-  display: grid;
-  grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
-  gap: 3rem;
-  align-items: start;
-  margin: 1.75rem 0 2.75rem;
-}
-
-.project-head:not(:has(img)) {
-  grid-template-columns: minmax(0, 28rem);
-}
-
-.project-head > p {
-  margin: 0;
-}
-
-.project-head div.table-container {
-  margin: 0;
-}
-
-/* Key/value tables: no header row; label in small capitals of the narrow face */
-.page article table thead tr:not(:has(th:not(:empty))) {
-  display: none;
-}
-
-.page article div.table-container {
-  margin: 1.25rem 0 1.75rem;
-}
-
-.page article div.table-container > table {
-  width: 100%;
-  border-collapse: collapse;
-  border-radius: 0;
-  padding: 0;
-  margin: 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.page article div.table-container > table > * {
-  line-height: 1.4;
-}
-
-.page article table th,
-.page article table td {
-  padding: 0.5rem 0.75rem 0.5rem 0;
-  border: 0;
-  border-bottom: 1px solid var(--hairline);
-  text-align: left;
-  vertical-align: top;
-}
-
-.page article table th {
-  font-family: var(--headerFont);
-  font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border-bottom: 1px solid var(--ink);
-}
-
-.page article table tr {
-  border: 0;
-}
-
-.page article table tbody tr:first-child td {
-  border-top: 1px solid var(--ink);
-}
-
-.page article table thead:has(th:not(:empty)) + tbody tr:first-child td {
-  border-top: 0;
-}
-
-.project-head table td:first-child,
-body[data-slug="contact"] .page article table td:first-child {
-  width: 40%;
-  font-family: var(--headerFont);
-  font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding-top: 0.62rem;
-}
-
-/* ------------------------------------------------------------
-   Figures: drawings on white, caption underneath
-   ------------------------------------------------------------ */
-.page article img {
-  content-visibility: visible;
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 1.5rem 0 0.4rem;
-  border: 0;
-  border-radius: 0;
-  background: #ffffff;
-}
-
-.project-head img {
-  margin-top: 0;
+body:not([data-slug="index"]) #quartz-root.page > #quartz-body .center {
+  margin: var(--jb-top) 1px 1px var(--jb-left);
+  min-height: calc(100vh - var(--jb-top) - 1px);
+  min-width: 0;
   width: auto;
-  max-height: 34rem;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 28px 32px 56px;
+  background: var(--jb-cell);
+  border-radius: var(--jb-round);
+  & article {
+    max-width: 76ch;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  & article h1,
+  & article h2,
+  & article h3 {
+    font-family: "Inconsolata", monospace;
+    font-weight: 500;
+    color: var(--jb-text);
+    letter-spacing: 0;
+  }
+  & article h1 {
+    font-size: 26px;
+    margin: 0 0 18px;
+  }
+  & article h2 {
+    font-size: 18px;
+    margin-top: 32px;
+  }
+  & article a {
+    color: var(--jb-text);
+    text-decoration: underline;
+    text-decoration-color: var(--jb-card-line);
+  }
+  & table {
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  & th,
+  & td {
+    border-bottom: 1px solid #2c2c2c;
+    padding: 4px 14px 4px 0;
+    text-align: left;
+  }
+  & td:first-child {
+    color: var(--jb-muted);
+  }
+  & img {
+    max-width: 100%;
+    border-radius: 4px;
+  }
+  & em {
+    color: var(--jb-muted);
+  }
 }
 
-.page article p > img + em {
-  display: block;
-  transform: none;
-  margin-top: 0.6rem;
-  font-family: var(--headerFont);
-  font-style: normal;
-  font-size: 0.95rem;
-  line-height: 1.4;
-  color: var(--muted);
-  max-width: var(--measure);
+/* ---------- Home ---------- */
+
+body[data-slug="index"] {
+  overflow: hidden;
+  & .center > article {
+    display: none;
+  }
 }
 
-/* ------------------------------------------------------------
-   Sailing record (About)
-   ------------------------------------------------------------ */
-.stats {
+.jb-home {
+  position: fixed;
+  top: var(--jb-top);
+  left: var(--jb-left);
+  right: 1px;
+  bottom: 1px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem 2rem;
-  margin: 2.5rem 0 1rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--ink);
+  gap: 1px;
+  font-family: "Inconsolata", monospace;
 }
 
-.stats strong {
-  display: block;
-  font-family: var(--headerFont);
-  font-size: 2.6rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--ink);
-  margin-bottom: 0.45rem;
+.jb-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-height: 0;
+  min-width: 0;
+}
+.jb-wide {
+  grid-column: span 2;
 }
 
-.stats span {
+.jb-bio {
   display: block;
-  font-size: 0.95rem;
+  padding: 12px 12px 16px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.jb-emailline {
+  display: block;
+  padding: 9px 12px;
+  font-size: 13px;
   line-height: 1.4;
-  color: var(--muted);
 }
-
-/* ------------------------------------------------------------
-   Rules, quotes, code
-   ------------------------------------------------------------ */
-.page article hr {
-  height: 0;
-  margin: 2.5rem 0;
-  border: 0;
-  border-top: 1px solid var(--hairline);
-  background: none;
-}
-
-.page article blockquote {
-  margin: 1.5rem 0;
-  padding: 0.25rem 0 0.25rem 1.1rem;
-  border-left: 2px solid var(--ink);
-  background: none;
-}
-
-.page article code {
-  font-size: 0.88em;
-}
-
-/* ------------------------------------------------------------
-   Footer
-   ------------------------------------------------------------ */
-.site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  margin: 4.5rem 0 2rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--ink);
-  font-family: var(--headerFont);
-  font-size: 1rem;
-  color: var(--muted);
-}
-
-.site-footer p {
-  margin: 0;
-  color: var(--muted);
-}
-
-.site-footer ul {
-  display: flex;
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-footer a {
-  color: var(--ink);
-  font-weight: 600;
+.jb-email {
+  color: var(--jb-muted);
   text-decoration: none;
-}
-
-.site-footer a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-/* ------------------------------------------------------------
-   Tablet and phone
-   ------------------------------------------------------------ */
-@media (max-width: 900px) {
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.75rem 1.75rem;
-  }
-
-  .project-head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
-  }
-
-  .project-head > p {
-    order: -1;
-  }
-
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  &:hover {
+    color: var(--jb-text);
+    text-decoration: underline;
   }
 }
+.jb-field {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--jb-empty);
+  & canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+.jb-head {
+  flex: none;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--jb-muted);
+}
+.jb-boats-head {
+  display: none;
+}
+.jb-box {
+  position: relative;
+  min-height: 0;
+}
+.jb-contact {
+  flex: none;
+  height: 160px;
+}
+.jb-projects,
+.jb-boats {
+  flex: 1;
+}
+.jb-pair {
+  flex: none;
+  height: 244px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 30px minmax(0, 1fr);
+  gap: 1px;
+}
 
-@media (max-width: 600px) {
-  .page > #quartz-body {
-    padding: 0 1.1rem;
+/* Projects / Boats / Other fade the rest out. */
+[data-in] {
+  transition: opacity 0.2s;
+}
+html[data-jb-filter="projects"] .jb-home [data-in]:not([data-in="projects"]),
+html[data-jb-filter="boats"] .jb-home [data-in]:not([data-in="boats"]),
+html[data-jb-filter="other"] .jb-home [data-in]:not([data-in="other"]) {
+  opacity: 0.22;
+}
+
+/* ---------- Card stacks ---------- */
+
+.jb-stack {
+  position: absolute;
+  inset: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.jb-tabs {
+  display: flex;
+  flex-direction: column;
+}
+.jb-tab {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  margin: 0 9px;
+  padding: 0 10px;
+  border: 1px solid var(--jb-card-line);
+  border-bottom: none;
+  border-radius: var(--jb-round);
+  background: var(--jb-cell);
+  color: var(--jb-muted);
+  font: 13px/1 "Inconsolata", monospace;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    margin 180ms cubic-bezier(0.3, 1.4, 0.5, 1),
+    background-color 120ms,
+    color 120ms,
+    border-color 120ms;
+  &:hover {
+    margin: 0 4px;
+    background: var(--jb-hover);
+    color: var(--jb-text);
+  }
+  &.is-active {
+    margin: 0;
+    background: var(--jb-active);
+    color: var(--jb-text);
+    border-color: var(--jb-active-line);
+  }
+}
+.jb-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jb-meta {
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--jb-muted);
+  .jb-tab.is-active & {
+    color: var(--jb-active-meta);
+  }
+}
+
+.jb-faces {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.jb-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 1px solid var(--jb-card-line);
+  border-radius: var(--jb-round);
+  background: var(--jb-cell);
+  color: var(--jb-text);
+  text-decoration: none;
+  overflow: hidden;
+  visibility: hidden;
+  &.is-active {
+    visibility: visible;
+  }
+}
+a.jb-face:hover {
+  border-color: var(--jb-active-line);
+}
+
+.jb-img {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  & img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+    border-radius: 0;
+  }
+}
+.jb-face-drawing img {
+  filter: invert(1) hue-rotate(180deg); /* drawings in dark mode: white lines on black */
+}
+.jb-face-photo img {
+  object-fit: cover;
+}
+.jb-face-tint img {
+  mix-blend-mode: multiply;
+}
+
+.jb-art-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: block;
+  & .jb-art {
+    position: absolute;
+    inset: 12px 16px 6px;
+    width: calc(100% - 32px);
+    height: calc(100% - 18px);
+  }
+}
+.jb-face-pcb .jb-art {
+  inset: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+}
+
+.jb-note {
+  flex: none;
+  display: block;
+  padding: 6px 10px 8px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--jb-muted);
+}
+.jb-face-comb .jb-note {
+  color: #7fcf9a;
+}
+
+.jb-writing {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+  & .jb-kicker {
+    font-family: "Inconsolata", monospace;
+    font-size: 12px;
+    color: var(--jb-muted);
+  }
+  & .jb-wtitle {
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.2;
+    margin: 6px 0 10px;
+  }
+  & .jb-p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 8px;
+  }
+}
+
+.jb-bigwrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  overflow: hidden;
+  & .jb-big {
+    font-size: 52px;
+    line-height: 0.95;
+    font-stretch: 75%;
+    font-weight: 500;
+  }
+  & .jb-p {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--jb-muted);
+    max-width: 46ch;
+  }
+}
+[data-stack="boats"] .jb-big {
+  font-size: clamp(64px, 8.5vw, 132px);
+}
+[data-stack="sailing"] .jb-big {
+  font-size: 42px;
+}
+
+.jb-rows {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  overflow: hidden;
+}
+.jb-row {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.35;
+  & .k {
+    flex: 0 0 64px;
+    color: var(--jb-muted);
+  }
+  & .v {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--jb-text);
+  }
+  & a.v {
+    text-decoration: underline;
+    text-decoration-color: var(--jb-card-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jb-tab,
+  [data-in] {
+    transition: none;
+  }
+}
+
+/* ---------- Phones: one group at a time, chosen from the top row ---------- */
+
+@media (max-width: 760px) {
+  :root {
+    --jb-top: 91px; /* name row and group row, 44px each */
+    --jb-left: 1px;
+  }
+  .jb-top {
+    height: 89px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 44px 44px;
+    & .jb-corner {
+      display: none;
+    }
+    & .jb-name {
+      grid-column: span 2;
+      grid-row: 1;
+      font-size: 15px;
+      padding: 0 12px;
+    }
+    & .jb-time-top {
+      display: flex;
+      grid-column: 3;
+      grid-row: 1;
+      justify-content: center;
+      color: var(--jb-muted);
+    }
+    & .jb-group {
+      grid-row: 2;
+      justify-content: center;
+      font-size: 15px;
+    }
+  }
+  html[data-jb-filter="projects"] .jb-group[data-group="projects"],
+  html[data-jb-filter="boats"] .jb-group[data-group="boats"],
+  html[data-jb-filter="other"] .jb-group[data-group="other"] {
+    background: var(--jb-active);
+    box-shadow: inset 0 0 0 1px var(--jb-active-line);
+  }
+  .jb-rail {
+    top: auto;
+    left: 1px;
+    right: 1px;
+    bottom: 1px;
+    width: auto;
+    height: 44px;
+    flex-direction: row;
+    & .jb-cell {
+      writing-mode: horizontal-tb;
+      transform: none;
+      border-radius: var(--jb-round);
+      font-size: 14px;
+      padding: 0;
+    }
+    & .jb-cell:first-child,
+    & .jb-cell:last-child {
+      display: none;
+    }
+  }
+  body:not([data-slug="index"]) #quartz-root.page > #quartz-body .center {
+    margin-bottom: 46px;
+    min-height: calc(100vh - var(--jb-top) - 46px);
+    padding: 20px 16px 40px;
   }
 
-  .site-nav {
-    padding-top: 1.1rem;
-    margin-bottom: 2rem;
+  .jb-home {
+    bottom: 46px;
+    display: flex;
+    flex-direction: column;
   }
-
-  .site-nav ul {
-    gap: 1.25rem;
+  .jb-col {
+    display: contents;
   }
-
-  .page article {
-    font-size: 1.03rem;
+  .jb-bio {
+    font-size: 16px;
+    padding: 11px 12px 13px;
   }
-
-  .page article h1 {
-    font-size: 2.4rem;
+  .jb-emailline,
+  .jb-field,
+  .jb-head {
+    display: none;
   }
-
-  .page article h2 {
-    font-size: 1.4rem;
-    margin-top: 2.5rem;
+  .jb-box,
+  .jb-pair > .jb-box {
+    flex: 1;
+    min-height: 0;
   }
-
-  .project-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
+  .jb-contact {
+    flex: none;
+    height: 200px;
   }
-
-  .tile-text {
-    font-size: 2.2rem;
+  .jb-pair {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
   }
-
-  .stats strong {
-    font-size: 2.1rem;
+  .jb-pair > .jb-head,
+  .jb-pair > .jb-box:last-child {
+    display: none; /* education lives on the CV page on a phone */
+  }
+  html[data-jb-filter="projects"] .jb-home [data-in]:not([data-in="projects"]),
+  html[data-jb-filter="boats"] .jb-home [data-in]:not([data-in="boats"]),
+  html[data-jb-filter="other"] .jb-home [data-in]:not([data-in="other"]) {
+    display: none;
+  }
+  .jb-tab {
+    height: 44px;
+    font-size: 15px;
+  }
+  [data-stack="boats"] .jb-big {
+    font-size: 84px;
   }
 }

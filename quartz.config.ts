@@ -12,39 +12,41 @@ const config: QuartzConfig = {
     baseUrl: "jacobusbrouwer.com",
     ignorePatterns: ["private", "templates", ".obsidian"],
     defaultDateType: "modified",
-      theme: {
-        fontOrigin: "googleFonts",
-        cdnCaching: true,
-        typography: {
-          header: { name: "Archivo Narrow", weights: [400, 600, 700] },
-          body: "Archivo",
-          code: "JetBrains Mono",
+    theme: {
+      // Inconsolata is served from quartz/static/fonts (see custom.scss).
+      fontOrigin: "local",
+      cdnCaching: true,
+      typography: {
+        header: "Inconsolata",
+        body: "Inconsolata",
+        code: "Inconsolata",
+      },
+      // One dark scheme only: true black cells, light grey text.
+      colors: {
+        lightMode: {
+          light: "#000000",
+          lightgray: "#3d3d3d",
+          gray: "#8a8a8a",
+          darkgray: "#efefef",
+          dark: "#efefef",
+          secondary: "#efefef",
+          tertiary: "#b5b5b5",
+          highlight: "rgba(255, 255, 255, 0.06)",
+          textHighlight: "#3d3d3d",
         },
-        colors: {
-          lightMode: {
-            light: "#FFFFFF",
-            lightgray: "#C9D5DD",
-            gray: "#6B7B86",
-            darkgray: "#1E2A33",
-            dark: "#1B4965",
-            secondary: "#1B4965",
-            tertiary: "#5FA8D3",
-            highlight: "rgba(27, 73, 101, 0.06)",
-            textHighlight: "#BEE9E8",
-          },
-          darkMode: {
-            light: "#FFFFFF",
-            lightgray: "#C9D5DD",
-            gray: "#6B7B86",
-            darkgray: "#1E2A33",
-            dark: "#1B4965",
-            secondary: "#1B4965",
-            tertiary: "#5FA8D3",
-            highlight: "rgba(27, 73, 101, 0.06)",
-            textHighlight: "#BEE9E8",
-          },
+        darkMode: {
+          light: "#000000",
+          lightgray: "#3d3d3d",
+          gray: "#8a8a8a",
+          darkgray: "#efefef",
+          dark: "#efefef",
+          secondary: "#efefef",
+          tertiary: "#b5b5b5",
+          highlight: "rgba(255, 255, 255, 0.06)",
+          textHighlight: "#3d3d3d",
         },
       },
+    },
   },
   plugins: {
     transformers: [

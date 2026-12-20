@@ -2,8 +2,16 @@
 title: Keel Optimisation Pipeline
 year: 2026
 order: 50
-tile: keel.png
 description: yacht-cfd, an open-source Python pipeline that generates parameterised keel geometry, analyses it with XFOIL and AVL, and searches for the best design.
+card:
+  stack: projects
+  position: 2
+  label: Keel optimisation
+  meta: Code
+  face: drawing
+  image: keel-geometry.png
+  pad: 12
+  note: Keel geometry, lofted from NACA sections.
 ---
 # Keel Optimisation Pipeline
 

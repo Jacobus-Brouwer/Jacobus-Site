@@ -2,8 +2,16 @@
 title: Model Sailboat
 year: 2026
 order: 40
-tile: model-yacht.png
 description: A model sailing yacht designed to a class rating rule, with hull design and hydrostatics in Maxsurf and drawings in AutoCAD.
+card:
+  stack: boats
+  position: 2
+  label: Model yacht
+  meta: Lines plan
+  face: drawing
+  image: model-yacht-lines-plan.png
+  pad: 10
+  open: true
 ---
 # Model Sailboat
 
