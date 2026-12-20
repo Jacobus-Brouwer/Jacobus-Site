@@ -367,16 +367,13 @@ function growLines(W: number, H: number, seed: number) {
     lines.push(next)
     if (leftmost > W + 10) break
   }
-  return { ys, lines, defects }
+  return { ys, lines }
 }
 
 function setupLines(world: HTMLElement) {
   const canvas = world.querySelector<HTMLCanvasElement>("[data-ch-lines]")
-  const caption = world.querySelector<HTMLElement>("[data-ch-lines-caption]")
-  const again = world.querySelector<HTMLButtonElement>("[data-ch-again]")
   if (!canvas) return
-  const words = ["", "one", "two", "three"]
-  let seed = 3
+  const seed = 3
   let raf = 0
   let resizeTimer = 0
 
@@ -393,10 +390,7 @@ function setupLines(world: HTMLElement) {
     ctx.strokeStyle = "rgba(239, 239, 239, 0.8)"
     ctx.lineWidth = 1
     ctx.lineJoin = "round"
-    const { ys, lines, defects } = growLines(r.width, r.height, seed)
-    if (caption) {
-      caption.textContent = `One line with ${words[defects]} small defects. Every line after follows the last as closely as it can without crossing it, and the defects grow.`
-    }
+    const { ys, lines } = growLines(r.width, r.height, seed)
     const stroke = (x: Float64Array) => {
       ctx.beginPath()
       for (let i = 0; i < ys.length; i++) {
@@ -420,11 +414,6 @@ function setupLines(world: HTMLElement) {
     raf = requestAnimationFrame(frame)
   }
 
-  const redraw = () => {
-    seed = Math.floor(Math.random() * 1e9)
-    draw(true)
-  }
-  again?.addEventListener("click", redraw)
   const ro = new ResizeObserver(() => {
     window.clearTimeout(resizeTimer)
     resizeTimer = window.setTimeout(() => draw(false), 150)
@@ -433,7 +422,6 @@ function setupLines(world: HTMLElement) {
   window.addCleanup(() => {
     cancelAnimationFrame(raf)
     window.clearTimeout(resizeTimer)
-    again?.removeEventListener("click", redraw)
     ro.disconnect()
   })
   draw(true)

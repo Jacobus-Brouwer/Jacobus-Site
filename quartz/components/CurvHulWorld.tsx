@@ -31,15 +31,6 @@ export default (() => {
             role="img"
             aria-label="Rows of vertical lines. The first has a few small defects; each line after follows the last as closely as it can without crossing it, so the defects grow and run into each other."
           ></canvas>
-          <span class="ch-caption">
-            <span data-ch-lines-caption>
-              One line with a few small defects. Every line after follows the last as closely as it
-              can without crossing it, and the defects grow.
-            </span>
-            <button type="button" class="ch-again" data-ch-again>
-              Draw again
-            </button>
-          </span>
         </div>
         <div class="ch-plots">
           <div class="jb-cell ch-plot">
