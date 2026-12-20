@@ -8,7 +8,7 @@ import script from "./scripts/firebrand.inline"
 
 // The Firebrand Instruments page (front matter `world: firebrand`) is a
 // circuit board. A Pico drives an SPI LCD, talks RS485 through a transceiver
-// and reads I2C sensors: a wind sensor and a log are plugged in. Three keys
+// and reads I2C sensors: a wind sensor and a log are plugged in by cable. Three keys
 // page the LCD between the page's text and the wind, and switch the
 // backlight. The board can be turned over to show its bottom layer. Every
 // trace goes where it would on a real board. The board is drawn by

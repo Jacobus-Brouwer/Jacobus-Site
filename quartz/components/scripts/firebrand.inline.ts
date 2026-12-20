@@ -178,9 +178,8 @@ function draw(world: HTMLElement) {
 
   const bandT = 59
   const bandB = ySCL - 1.6
-  const big = Math.max(4, Math.min((bandB - bandT) / 1.3, (projL - 17 - 27) / 4.6)) // leaves room for the wind sensor
+  const big = Math.max(4, Math.min((bandB - bandT) / 1.3, (projL - 17) / 4.6))
   const small = big * 0.42
-  const titleR = 15 + 4.5 * big
 
   // ---------------------------------------------------------------- copper
   // LCD signals and the backlight, from the Pico's right-hand pins.
@@ -527,8 +526,7 @@ function draw(world: HTMLElement) {
 
   // ---------------------------------------------------------------- cables and the wind sensor
   // Plugs in J3 (the log) and J4 (the wind sensor). The wires leave each
-  // plug, gather into a cable and run off: the log's off the bottom of the
-  // board, the wind sensor's up to the sensor itself.
+  // plug, gather into a cable and run off the bottom of the board.
   const plug = (cx: number, toward: number) => {
     rect(cx - 5.3, jy - 1.9, 10.6, 3.4, `rx="${f(0.25 * s)}" fill="#f4f0e4" stroke="#c9c1aa" stroke-width="${f(0.1 * s)}"`)
     const end: FbPt = [cx, jy + toward * 3.6]
@@ -552,41 +550,11 @@ function draw(world: HTMLElement) {
 
   const logEnd = plug(jx[1] + 3.75, 1)
   cable(`M${f(logEnd[0] * s)} ${f(logEnd[1] * s)} C${f(logEnd[0] * s)} ${f((Hm - 1) * s)} ${f((logEnd[0] + 3) * s)} ${f(Hm * s)} ${f((logEnd[0] + 3) * s)} ${f((Hm + 3) * s)}`)
-  tag(logEnd[0] + 7.5, Hm - 2.4, "LOG", -6)
+  tag(logEnd[0] + 1.6, Hm - 1.8, "LOG", -5)
 
-  // The wind sensor, seen from above, lies in the space right of the title.
-  const pkL = Math.max(titleR + 2.5, 50)
-  const pkR = projL - 1.5
-  const pkT = 56.5
-  const pkB = jy - 4.6
-  const Ls = Math.max(12, Math.min(pkR - pkL - 2, 30, (pkB - pkT) / 0.62))
-  const sx = pkL + 3
-  const sy = (pkT + pkB) / 2
-  const windEnd = plug(jx[2] + 3.75, -1)
-  cable(
-    `M${f(windEnd[0] * s)} ${f(windEnd[1] * s)} C${f(windEnd[0] * s)} ${f((windEnd[1] - 4) * s)} ${f((sx - 6) * s)} ${f((sy + 6) * s)} ${f((sx - 2.6) * s)} ${f(sy * s)}`,
-  )
-  tag((windEnd[0] + sx) / 2 - 1, (windEnd[1] + sy) / 2 + 1.2, "WIND", 8)
-  const arm = 0.6 * Ls
-  const rotorX = 2.6 + 0.42 * arm
-  const vaneX = 2.6 + arm
-  const cupR = 0.07 * Ls
-  const spoke = 0.17 * Ls
-  const cups = [0, 120, 240]
-    .map(
-      (a) =>
-        `<g transform="rotate(${a})"><line x1="0" y1="0" x2="${f(spoke * s)}" y2="0" stroke="#9aa0a6" stroke-width="${f(0.45 * s)}"/><path d="M${f(spoke * s)} ${f(-cupR * s)} A${f(cupR * s)} ${f(cupR * s)} 0 0 1 ${f(spoke * s)} ${f(cupR * s)} Z" fill="#f2f3f4" stroke="#8d9399" stroke-width="${f(0.12 * s)}"/><path d="M${f(spoke * s)} ${f(-cupR * s)} A${f(cupR * 0.55 * s)} ${f(cupR * s)} 0 0 1 ${f(spoke * s)} ${f(cupR * s)} Z" fill="#5d6268"/></g>`,
-    )
-    .join("")
-  add(
-    `<g class="fb-sensor" transform="translate(${f(sx * s)},${f(sy * s)})">` +
-      `<rect x="${f(2.2 * s)}" y="${f(-0.9 * s)}" width="${f(arm * s)}" height="${f(1.8 * s)}" rx="${f(0.9 * s)}" fill="#eceef0" stroke="#a3a8ae" stroke-width="${f(0.12 * s)}"/>` +
-      `<g class="fb-vane" transform="translate(${f(vaneX * s)},0)"><g data-turn="vane"><path d="M${f(0.14 * Ls * s)} 0 L0 ${f(-0.35 * s)} L${f(-0.2 * Ls * s)} ${f(-0.05 * Ls * s)} L${f(-0.29 * Ls * s)} ${f(-0.075 * Ls * s)} L${f(-0.29 * Ls * s)} ${f(0.075 * Ls * s)} L${f(-0.2 * Ls * s)} ${f(0.05 * Ls * s)} L0 ${f(0.35 * s)} Z" fill="#f4f5f6" stroke="#8d9399" stroke-width="${f(0.12 * s)}"/><circle cx="${f(0.12 * Ls * s)}" r="${f(0.55 * s)}" fill="#3a3e44"/></g><circle r="${f(0.6 * s)}" fill="#2b2b2b"/></g>` +
-      `<g transform="translate(${f(rotorX * s)},0)"><g data-turn="rotor">${cups}</g><circle r="${f(0.9 * s)}" fill="#2b2b2b"/></g>` +
-      `<rect x="${f(-3 * s)}" y="${f(-2.3 * s)}" width="${f(6 * s)}" height="${f(4.6 * s)}" rx="${f(0.6 * s)}" fill="#d9dce0" stroke="#9aa0a6" stroke-width="${f(0.12 * s)}"/>` +
-      `<circle r="${f(0.8 * s)}" fill="#2b2b2b"/>` +
-      `</g>`,
-  )
+  const windEnd = plug(jx[2] + 3.75, 1)
+  cable(`M${f(windEnd[0] * s)} ${f(windEnd[1] * s)} C${f(windEnd[0] * s)} ${f((Hm - 1) * s)} ${f((windEnd[0] - 3) * s)} ${f(Hm * s)} ${f((windEnd[0] - 3) * s)} ${f((Hm + 3) * s)}`)
+  tag(windEnd[0] - 1.6, Hm - 1.8, "WIND", 5)
 
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`)
   svg.innerHTML = out.join("")
@@ -704,7 +672,6 @@ function setupBoard(world: HTMLElement) {
   const lcd = world.querySelector<HTMLElement>(".fb-lcd")
   const turn = world.querySelector<HTMLButtonElement>(".fb-turn")
   if (!svg || !back || !lcd || !turn) return
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   let frame = 0
   const redraw = () => {
     cancelAnimationFrame(frame)
@@ -771,8 +738,7 @@ function setupBoard(world: HTMLElement) {
     light("")
   }
 
-  // Wind: a new reading each second; the cups spin with the apparent wind
-  // and the vane swings to its angle.
+  // Wind: a new reading each second.
   const wind: FbWind = { tws: 14, twa: 42, bsp: 6.2, aws: 0, awa: 0 }
   stepWind(wind)
   const put = (k: string, v: string) => lcd.querySelectorAll(`[data-w="${k}"]`).forEach((e) => (e.textContent = v))
@@ -797,23 +763,6 @@ function setupBoard(world: HTMLElement) {
     if (onWind && !world.classList.contains("is-back")) flash(["SDA", "SCL"], 140)
   }, 1000)
 
-  let rotor = 0
-  let vane = wind.awa
-  let last = performance.now()
-  let spin = 0
-  const animate = (now: number) => {
-    const dt = Math.min(0.1, (now - last) / 1000)
-    last = now
-    rotor = (rotor + dt * wind.aws * 26) % 360
-    vane += (wind.awa - vane) * Math.min(1, dt * 2.5)
-    svg.querySelector(`[data-turn="rotor"]`)?.setAttribute("transform", `rotate(${rotor.toFixed(1)})`)
-    svg.querySelector(`[data-turn="vane"]`)?.setAttribute("transform", `rotate(${vane.toFixed(1)})`)
-    spin = requestAnimationFrame(animate)
-  }
-  if (still) {
-    svg.querySelector(`[data-turn="vane"]`)?.setAttribute("transform", `rotate(${wind.awa.toFixed(1)})`)
-  } else spin = requestAnimationFrame(animate)
-
   svg.addEventListener("pointerover", over)
   svg.addEventListener("pointerleave", () => light(""))
   back.addEventListener("pointerover", over)
@@ -823,7 +772,6 @@ function setupBoard(world: HTMLElement) {
   window.addCleanup(() => {
     ro.disconnect()
     cancelAnimationFrame(frame)
-    cancelAnimationFrame(spin)
     window.clearInterval(tick)
     svg.removeEventListener("pointerover", over)
     back.removeEventListener("pointerover", over)

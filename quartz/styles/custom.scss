@@ -1215,9 +1215,6 @@ body:has(.jb-world) {
     font-family: "Inconsolata", monospace;
     font-weight: 600;
   }
-  & .fb-sensor {
-    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.65));
-  }
   & .fb-pour {
     fill: #18150d;
   }
