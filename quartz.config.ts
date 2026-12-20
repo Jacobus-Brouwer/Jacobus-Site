@@ -9,7 +9,7 @@ const config: QuartzConfig = {
     enablePopovers: false,
     analytics: null,
     locale: "en-GB",
-    baseUrl: "jacobus-brouwer.github.io/Jacobus-Site",
+    baseUrl: "jacobusbrouwer.com",
     ignorePatterns: ["private", "templates", ".obsidian"],
     defaultDateType: "modified",
       theme: {
