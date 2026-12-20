@@ -1493,6 +1493,186 @@ body:has(.jb-world) {
   }
 }
 
+/* ---------- Boat pages: a drawing sheet with a title block ---------- */
+
+.sh {
+  --sh-tb: clamp(112px, 17vh, 168px);
+  grid-template-columns: minmax(0, 48fr) minmax(0, 21fr) minmax(0, 31fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) var(--sh-tb);
+}
+.sh-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+}
+.sh-draw {
+  grid-column: 1 / 3;
+  grid-row: 1 / 4;
+  position: relative;
+  min-height: 0;
+}
+.sh-paper {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  bottom: calc(var(--sh-tb) + 12px);
+  cursor: crosshair;
+}
+.sh-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: 0;
+  border-radius: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.sh-cross {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  background: rgba(139, 224, 168, 0.55);
+}
+.sh-cross-x {
+  height: 1px;
+}
+.sh-cross-y {
+  width: 1px;
+}
+.sh-status {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  max-width: calc(48 / 69 * 100% - 36px);
+  font-size: 12px;
+  color: var(--jb-muted);
+  white-space: pre;
+  overflow: hidden;
+}
+.sh-about {
+  grid-column: 3;
+  grid-row: 1;
+  overflow: auto;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  & p {
+    margin: 0 0 12px;
+    line-height: inherit;
+  }
+  & a {
+    color: var(--jb-text);
+  }
+}
+.sh-proj {
+  grid-column: 3;
+  grid-row: 2;
+}
+.sh-tb {
+  grid-column: 2 / 4;
+  grid-row: 3;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 36fr) minmax(0, 32fr) minmax(0, 32fr);
+  grid-template-rows: 1fr 1fr 1.25fr;
+  gap: 1px;
+  background: var(--jb-line);
+  box-shadow:
+    0 -1px 0 var(--jb-line),
+    -1px 0 0 var(--jb-line);
+  font-size: 13px;
+}
+.sh-logo {
+  grid-row: 1 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  padding: 10px 14px;
+  & img {
+    display: block;
+    max-width: 78%;
+    max-height: 70%;
+    margin: 0;
+    border-radius: 0;
+  }
+}
+.sh-f {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  min-width: 0;
+  padding: 0 10px;
+  background: #000000;
+  color: var(--jb-text);
+  align-content: center;
+  flex-wrap: wrap;
+  overflow: hidden;
+  & .sh-k {
+    color: var(--jb-muted);
+  }
+}
+.sh-f {
+  align-items: center;
+}
+.sh-title {
+  grid-column: 2 / 4;
+  font-size: 15px;
+  font-weight: 600;
+  & .sh-k {
+    font-weight: 400;
+    font-size: 13px;
+  }
+}
+@media (max-height: 780px) and (min-width: 761px) {
+  .sh-about {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .sh-tb {
+    font-size: 12px;
+  }
+  .sh-title {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .sh {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  .sh-draw,
+  .sh-about,
+  .sh-proj,
+  .sh-tb {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .sh-draw {
+    height: 260px;
+  }
+  .sh-paper {
+    bottom: 34px;
+  }
+  .sh-status {
+    max-width: none;
+  }
+  .sh-tb {
+    height: 150px;
+    box-shadow: none;
+  }
+  .sh-proj {
+    height: 420px;
+  }
+}
+
 /* ---------- Short laptop screens ---------- */
 
 @media (max-height: 780px) and (min-width: 761px) {
