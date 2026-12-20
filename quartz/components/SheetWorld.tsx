@@ -1,6 +1,6 @@
 import { ComponentChildren } from "preact"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { FullSlug, joinSegments, pathToRoot } from "../util/path"
+import { FullSlug, joinSegments, pathToRoot, resolveRelative } from "../util/path"
 import { htmlToJsx } from "../util/jsx"
 import { Stack, cardsFromPages } from "./cards"
 // @ts-ignore
@@ -45,6 +45,21 @@ export default (() => {
     const root = pathToRoot(current)
     const about = htmlToJsx(fileData.filePath!, tree) as ComponentChildren
     const cad = sheet.cad ?? {}
+    // Every boat, in the boats stack's order, for the switcher at the top
+    // right of the drawing.
+    const boats = allFiles
+      .filter((f) => f.slug?.startsWith("projects/") && (f.frontmatter as any)?.card?.stack === "boats")
+      .map((f) => {
+        const card = (f.frontmatter as any).card
+        return {
+          slug: f.slug as FullSlug,
+          label: String(card.label ?? f.frontmatter?.title ?? ""),
+          meta: String(card.meta ?? ""),
+          position: Number(card.position ?? 99),
+        }
+      })
+      .sort((a, b) => a.position - b.position)
+    const here = boats.find((b) => b.slug === current)
     const field = (label: string, value: ComponentChildren, cls = "") => (
       <div class={"sh-f " + cls}>
         <span class="sh-k">{label}</span>
@@ -55,6 +70,31 @@ export default (() => {
       <div class="jb-world sh">
         <h1 class="sh-sr">{String(fm.title ?? sheet.title ?? "")}</h1>
         <div class="jb-cell sh-draw">
+          {boats.length > 1 && (
+            <details class="sh-boats">
+              <summary>
+                <span>{here?.label ?? "Boats"}</span>
+                <span class="sh-boats-hint">boats</span>
+              </summary>
+              <ul>
+                {boats.map((b) =>
+                  b.slug === current ? (
+                    <li aria-current="page" class="is-here">
+                      <span>{b.label}</span>
+                      <span class="sh-boats-meta">{b.meta}</span>
+                    </li>
+                  ) : (
+                    <li>
+                      <a href={resolveRelative(current, b.slug)}>
+                        <span>{b.label}</span>
+                        <span class="sh-boats-meta">{b.meta}</span>
+                      </a>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </details>
+          )}
           <div class="sh-paper">
             <img
               class="sh-img"

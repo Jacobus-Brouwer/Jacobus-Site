@@ -2,6 +2,12 @@
 title: SuMoth Challenge
 year: 2026–27
 order: 70
+world: sumoth
+subtitle: University of Southampton, 2026–27
+team: Southampton | Formula Sailing
+photo: sumoth-boat.jpg
+photoAlt: The Southampton SuMoth foiling on Lake Garda, a rider hiking from the wing bar under a white sail.
+caption: The Southampton SuMoth boat at Lake Garda, 2025.
 description: University of Southampton SuMoth team, designing and building a more sustainable foiling Moth.
 card:
   stack: projects
@@ -12,22 +18,6 @@ card:
   image: sumoth-boat.jpg
   frame: "#e2bf2a"
 ---
-# SuMoth Challenge
-
-<div class="project-head">
-
-| | |
-| --- | --- |
-| Class | SuMoth Challenge, foiling Moth |
-| Team | University of Southampton |
-| Role | Team member |
-| Season | 2026–27 |
-
-![[sumoth-boat.jpg]]
-*The Southampton SuMoth boat at Lake Garda, 2025.*
-
-</div>
-
 SuMoth is a student competition to design, build and race a more sustainable foiling Moth. This year our team is:
 
 - redesigning the wing bars, rudder gantry and main vertical foils, with the hull modified so the foils can be adjusted with wedges;

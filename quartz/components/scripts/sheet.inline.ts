@@ -51,11 +51,27 @@ function setupDrawingSheet(world: HTMLElement) {
     status.textContent = text
   }
 
+  // The boat switcher closes when you click elsewhere or press Escape.
+  const boats = world.querySelector<HTMLDetailsElement>(".sh-boats")
+  const away = (e: Event) => {
+    if (boats?.open && !boats.contains(e.target as Node)) boats.open = false
+  }
+  const esc = (e: KeyboardEvent) => {
+    if (e.key === "Escape" && boats?.open) {
+      boats.open = false
+      boats.querySelector("summary")?.focus()
+    }
+  }
+
   paper.addEventListener("pointermove", move)
   paper.addEventListener("pointerleave", hide)
+  document.addEventListener("click", away)
+  document.addEventListener("keydown", esc)
   window.addCleanup(() => {
     paper.removeEventListener("pointermove", move)
     paper.removeEventListener("pointerleave", hide)
+    document.removeEventListener("click", away)
+    document.removeEventListener("keydown", esc)
   })
 }
 
