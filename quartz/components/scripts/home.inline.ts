@@ -1,5 +1,5 @@
-// Home page behaviour: the card stacks (rolodex-style), the arrow field that
-// follows the cursor, and the Projects / Boats / Other filters in the frame.
+// Card stacks (rolodex-style) on any page; on the home page, also the arrow
+// field that follows the cursor and the Projects / Boats / Other filters.
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 const phone = () => window.matchMedia("(max-width: 760px)").matches
@@ -264,6 +264,9 @@ function setFilter(group: string | null) {
 }
 
 document.addEventListener("nav", () => {
+  // Card stacks appear on the home page and on project pages.
+  for (const stack of document.querySelectorAll<HTMLElement>(".jb-stack")) setupStack(stack)
+
   const home = document.querySelector<HTMLElement>(".jb-home")
   if (!home) {
     setFilter(null)
@@ -284,6 +287,5 @@ document.addEventListener("nav", () => {
   }
   window.addCleanup(() => setFilter(null))
 
-  for (const stack of home.querySelectorAll<HTMLElement>(".jb-stack")) setupStack(stack)
   setupField(home)
 })

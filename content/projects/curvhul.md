@@ -2,7 +2,8 @@
 title: CurvHul
 year: 2026
 order: 90
-description: A parametric hull modeller, written in Python, in which the hull's sections are defined by their curvature.
+world: curvhul
+description: A parametric hull modeller, written in Python, in which every line of the hull is drawn from its curvature.
 card:
   stack: projects
   position: 1
@@ -12,8 +13,8 @@ card:
   note: Hull sections, drawn by their curvature.
   open: true
 ---
-# CurvHul
+A parametric hull modeller, written in Python. Every line of the hull is drawn from its curvature: you set how sharply it bends along its length, and the shape follows.
 
-A parametric hull modeller, written in Python, in which the hull's sections are defined by their curvature.
+The section and the graphs beside it are a small working piece of it: one section, drawn from a chain of curvature, κ. Drag a point on κ and the section, its angle φ and the rate of change κ′ all redraw.
 
-This page is being drawn.
+The full page is in progress.

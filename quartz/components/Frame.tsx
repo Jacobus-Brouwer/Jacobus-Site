@@ -51,7 +51,10 @@ export default (() => {
           <a class="jb-cell" href={links.github}>
             GitHub
           </a>
-          <span class="jb-cell">© {year} all rights reserved</span>
+          <span class="jb-cell">
+            © {year}
+            <span class="jb-rights">&nbsp;all rights reserved</span>
+          </span>
         </div>
       </div>
     )
