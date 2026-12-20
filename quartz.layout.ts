@@ -10,6 +10,7 @@ import Empty from "./quartz/components/Empty"
 // @ts-ignore
 import CurvHulWorld from "./quartz/components/CurvHulWorld"
 import BoatDbWorld from "./quartz/components/BoatDbWorld"
+import FirebrandWorld from "./quartz/components/FirebrandWorld"
 
 // Every page sits inside the frame (top row and left rail). The home page is
 // drawn by HomeGrid. A project page with a `world` in its front matter is drawn
@@ -17,7 +18,7 @@ import BoatDbWorld from "./quartz/components/BoatDbWorld"
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [Frame()],
-  afterBody: [HomeGrid(), CurvHulWorld(), BoatDbWorld()],
+  afterBody: [HomeGrid(), CurvHulWorld(), BoatDbWorld(), FirebrandWorld()],
   footer: Empty(),
 }
 
