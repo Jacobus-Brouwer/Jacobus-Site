@@ -1,6 +1,6 @@
 import { QuartzPluginData } from "../plugins/vfile"
 import { FullSlug, joinSegments, resolveRelative } from "../util/path"
-import { CombArt, PcbArt } from "./homeArt"
+import { GLASS, Glass } from "./glass"
 
 // Card stacks, shared by the home page and the project pages. A stack is a
 // set of tabs over a pile of card faces; scripts/home.inline.ts turns them.
@@ -11,7 +11,21 @@ export type Card = {
   position?: number
   label: string
   meta?: string
-  face?: "comb" | "pcb" | "drawing" | "photo" | "tint" | "writing" | "big" | "text"
+  face?:
+    | "comb"
+    | "pcb"
+    | "search"
+    | "chart"
+    | "editor"
+    | "carbon"
+    | "sheet"
+    | "container"
+    | "drawing"
+    | "photo"
+    | "tint"
+    | "writing"
+    | "big"
+    | "text"
   image?: string
   pad?: number
   frame?: string
@@ -25,28 +39,23 @@ export type Card = {
   link?: string
   open?: boolean
   href?: string
+  code?: string[]
+  codeStart?: number
+  page?: Record<string, any> // the front matter of the page the card opens
 }
 
 function Face({ card, root }: { card: Card; root: string }) {
   const kind = card.face ?? "text"
   const src = card.image ? joinSegments(root, card.image) : undefined
   const note = card.note ? <span class="jb-note">{card.note}</span> : null
+  if ((GLASS as readonly string[]).includes(kind))
+    return (
+      <>
+        <Glass card={card} root={root} />
+        {note}
+      </>
+    )
   switch (kind) {
-    case "comb":
-      return (
-        <>
-          <span class="jb-art-wrap">
-            <CombArt />
-          </span>
-          {note}
-        </>
-      )
-    case "pcb":
-      return (
-        <span class="jb-art-wrap">
-          <PcbArt />
-        </span>
-      )
     case "drawing":
     case "photo":
     case "tint":
@@ -153,6 +162,7 @@ export function cardsFromPages(allFiles: QuartzPluginData[], current: FullSlug, 
         open: current.startsWith("projects/") ? false : card.open,
         label: card.label ?? (f.frontmatter?.title as string),
         href: resolveRelative(current, f.slug as FullSlug),
+        page: f.frontmatter as Record<string, any>,
       }
     })
     .sort((x, y) => Number(x.position ?? 99) - Number(y.position ?? 99))

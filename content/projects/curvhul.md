@@ -10,7 +10,6 @@ card:
   label: CurvHul
   meta: Code
   face: comb
-  note: Hull sections, drawn by their curvature.
   open: true
 ---
 A parametric hull modeller, written in Python. Every line of the hull is drawn from its curvature: you set how sharply it bends along its length, and the shape follows.

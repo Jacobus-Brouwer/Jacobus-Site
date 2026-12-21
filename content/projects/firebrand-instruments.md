@@ -10,6 +10,9 @@ card:
   label: Firebrand Instruments
   meta: Electronics
   face: pcb
+  lines:
+    - I co-founded Firebrand Instruments, a maritime instruments company. We're developing a modular sensor network for boats, built on Raspberry Pi Pico microcontrollers.
+    - "Status: in development"
 ---
 I co-founded Firebrand Instruments, a maritime instruments company. We're developing a modular sensor network for boats, built on Raspberry Pi Pico microcontrollers.
 

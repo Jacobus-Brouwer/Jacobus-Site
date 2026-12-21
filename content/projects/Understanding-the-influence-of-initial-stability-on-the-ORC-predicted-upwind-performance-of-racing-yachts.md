@@ -75,12 +75,21 @@ card:
   position: 7
   label: Technical writing
   meta: Reports
-  face: writing
-  kicker: Two reports, 2026
-  title: Technical writing
-  lines:
-    - Understanding the influence of initial stability on the ORC-predicted upwind performance of racing yachts.
-    - The inclining experiment, marked 88%.
+  face: editor
+  codeStart: 19
+  code:
+    - "% === TITLE ==="
+    - "\\title{Understanding the influence of initial stability on the \\\\"
+    - "ORC-predicted upwind performance of racing yachts}"
+    - "\\author{J.\\ A.\\ Brouwer}"
+    - "\\date{\\today}"
+    - "\\begin{document}"
+    - "\\maketitle"
+    - "% =============================== SECTION 1 ======================================"
+    - "\\section*{About}"
+    - "A short piece of technical writing on when stability pays"
+    - "upwind. A yacht's metacentric height doesn't change its"
+    - "resistance; it sets how much sail it can carry before it"
 ---
 
 ```latex title="main.tex"

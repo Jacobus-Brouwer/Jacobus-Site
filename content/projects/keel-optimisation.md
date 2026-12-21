@@ -9,10 +9,7 @@ card:
   position: 2
   label: Keel optimisation
   meta: Code
-  face: drawing
-  image: keel-geometry.png
-  pad: 12
-  note: Keel geometry, lofted from NACA sections.
+  face: search
 search:
   logo:
     - "  _________                  ____  ______________________  .___.____     "

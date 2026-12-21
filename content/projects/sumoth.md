@@ -17,9 +17,7 @@ card:
   position: 5
   label: SuMoth
   meta: Manufacturing
-  face: photo
-  image: sumoth-boat.jpg
-  frame: "#e2bf2a"
+  face: carbon
 ---
 SuMoth is a student competition to design, build and race a more sustainable foiling Moth. This year our team is:
 

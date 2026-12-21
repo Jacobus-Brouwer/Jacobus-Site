@@ -38,10 +38,7 @@ card:
   position: 1
   label: 9.15 m
   meta: Concept
-  face: big
-  big: 9.15 m
-  lines:
-    - A concept for an inshore and coastal racing yacht, designed backwards from its requirements.
+  face: container
 ---
 What would a boat look like if every part of it had to earn its place? This project is my attempt to find out.
 

@@ -4,6 +4,8 @@ import { Card, Stack, cardsFromPages } from "./cards"
 import { links } from "./Frame"
 // @ts-ignore
 import script from "./scripts/home.inline"
+// @ts-ignore
+import glassScript from "./scripts/glass.inline"
 
 // The home page, inside the frame: bio, the arrow field, and five card stacks
 // (contact, projects, boats, sailing, education). Project and boat cards come
@@ -73,6 +75,6 @@ export default (() => {
       </div>
     )
   }
-  HomeGrid.afterDOMLoaded = script
+  HomeGrid.afterDOMLoaded = [script, glassScript]
   return HomeGrid
 }) satisfies QuartzComponentConstructor

@@ -39,10 +39,7 @@ card:
   position: 6
   label: Tidal turbine
   meta: Group design
-  face: tint
-  image: tidal-concept.jpg
-  tint: "#0e3a52"
-  pad: 10
+  face: chart
 ---
 Our group is designing a floating tidal turbine based on Magallanes Renovables' designs, for a site in the Faroe Islands. We're optimising primarily for material weight and cost, and designing for very harsh conditions, vibration and robustness. We're likely to use cored carbon composite blades, with the blade geometry modelled on a whale fin.
 

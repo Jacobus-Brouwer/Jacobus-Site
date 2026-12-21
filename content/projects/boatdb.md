@@ -9,12 +9,7 @@ card:
   position: 3
   label: BoatDB
   meta: Code, writing
-  face: writing
-  kicker: Technical writing, 2026
-  title: BoatDB
-  lines:
-    - 13,460 ORC certificates and about 695,000 race results.
-    - A few certificate numbers predict the handicap to within 1.16 %. Older designs get 0.5 % more time per decade, and nothing on the certificate says why.
+  face: sheet
 ---
 BoatDB is my database of sailing yachts and their ORC rating certificates, for parametric studies of how the rule rates a boat. It has a 122-field certificate dictionary, checked against the 2026 rulebooks, and about 200 tests.
 
