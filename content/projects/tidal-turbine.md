@@ -5,7 +5,6 @@ order: 60
 world: chart
 description: Group design project, a floating tidal turbine based on Magallanes Renovables' designs, sited in the Faroe Islands.
 chart:
-  palette: night
   kicker: North Atlantic Ocean
   name: Plans in Føroyar
   subname: (Faroe Islands)
@@ -15,23 +14,20 @@ chart:
     - area: a
       letter: A
       name: Tórshavn
-      day: tidal/plan-a-day.png
-      night: tidal/plan-a-night.png
+      image: tidal/plan-a.png
       position: 50% 0%
       alt: A chart plan of Tórshavn harbour, its quays, breakwaters and soundings.
     - area: b
       letter: B
       name: Nólsoyarfjørður
-      day: tidal/plan-b-day.png
-      night: tidal/plan-b-night.png
+      image: tidal/plan-b.png
       position: 50% 52%
       label: true
       alt: A chart plan of Nólsoyarfjørður, the sound between Tórshavn on Streymoy and the island of Nólsoy.
     - area: d
       letter: D
       name: Trongisvágur
-      day: tidal/plan-d-day.png
-      night: tidal/plan-d-night.png
+      image: tidal/plan-d.png
       position: 50% 40%
       label: true
       alt: A chart plan of Trongisvágur, a long fjord on the east side of Suðuroy.

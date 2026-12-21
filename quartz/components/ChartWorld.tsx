@@ -3,41 +3,34 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 import { FullSlug, joinSegments, pathToRoot } from "../util/path"
 import { htmlToJsx } from "../util/jsx"
 import { Stack, cardsFromPages } from "./cards"
-// @ts-ignore
-import script from "./scripts/chart.inline"
 
 // The tidal turbine page (front matter `world: chart`): a sheet of chart
-// plans, like an Admiralty "Plans in" chart. Each plan is a rasterised
-// image drawn with hard pixels; the title block under plan A carries the
-// page's text as the sheet's notes; the turbine render turns slowly over
-// plan B; the projects stack takes the last corner. A switch on plan A
-// flips every plan between day and night palettes, as on an ECDIS
-// (scripts/chart.inline.ts).
+// plans, like an Admiralty "Plans in" chart, in an ECDIS night palette.
+// Each plan is a rasterised image drawn with hard pixels; the title block
+// under plan A carries the page's text as the sheet's notes; the turbine
+// render turns slowly over plan B; the projects stack takes the last corner.
 //
 // Front matter:
 //   chart:
-//     palette               day or night, the one shown first
 //     kicker, name, subname, title, subtitle
 //                           the title block's lines
-//     plans                 [{ area: a | b | d, letter, name, day, night,
-//                           alt, position, label }]: the images in
-//                           quartz/static, the part of each to show (CSS
-//                           object-position), and whether to label it,
-//                           where its own title block is cropped off
+//     plans                 [{ area: a | b | d, letter, name, image, alt,
+//                           position, label }]: the image in quartz/static,
+//                           the part of it to show (CSS object-position),
+//                           and whether to label it, where its own title
+//                           block is cropped off
 //     render, renderAlt     the turbine, a path from the site's root
 //     caution               the last note
 type Plan = {
   area: string
   letter?: string
   name?: string
-  day: string
-  night: string
+  image: string
   alt?: string
   position?: string
   label?: boolean
 }
 type Chart = {
-  palette?: string
   kicker?: string
   name?: string
   subname?: string
@@ -57,19 +50,14 @@ export default (() => {
     const current = fileData.slug as FullSlug
     const root = pathToRoot(current)
     const notes = htmlToJsx(fileData.filePath!, tree) as ComponentChildren
-    const start = ch.palette === "day" ? "day" : "night"
     const plan = (p: Plan, extra?: ComponentChildren) => (
       <section class={`tc-p tc-${p.area}`} aria-label={p.name ? `Plan ${p.letter ?? ""}, ${p.name}` : undefined}>
-        {(["day", "night"] as const).map((m) => (
-          <img
-            class={`tc-img tc-${m}`}
-            src={joinSegments(root, "static", p[m])}
-            alt={m === "day" ? (p.alt ?? "") : ""}
-            aria-hidden={m === "day" ? undefined : "true"}
-            loading={m === start ? "eager" : "lazy"}
-            style={p.position ? `object-position: ${p.position}` : undefined}
-          />
-        ))}
+        <img
+          class="tc-img"
+          src={joinSegments(root, "static", p.image)}
+          alt={p.alt ?? ""}
+          style={p.position ? `object-position: ${p.position}` : undefined}
+        />
         {p.label && (
           <p class="tc-plabel">
             {p.letter && <span class="tc-letter">{p.letter}</span>}
@@ -85,20 +73,9 @@ export default (() => {
     const b = byArea("b")
     const d = byArea("d")
 
-    const palette = (
-      <div class="tc-switch" role="group" aria-label="Chart palette">
-        <button type="button" data-palette="day" aria-pressed={start === "day" ? "true" : "false"}>
-          Day
-        </button>
-        <button type="button" data-palette="night" aria-pressed={start === "night" ? "true" : "false"}>
-          Night
-        </button>
-      </div>
-    )
-
     return (
-      <div class={`jb-world tc is-${start}`} data-palette={start}>
-        {a && plan(a, palette)}
+      <div class="jb-world tc">
+        {a && plan(a)}
         <section class="tc-cart" aria-label="Title">
           <div class="tc-frame">
             {ch.kicker && <p class="tc-kick">{ch.kicker}</p>}
@@ -133,6 +110,5 @@ export default (() => {
       </div>
     )
   }
-  ChartWorld.afterDOMLoaded = script
   return ChartWorld
 }) satisfies QuartzComponentConstructor
