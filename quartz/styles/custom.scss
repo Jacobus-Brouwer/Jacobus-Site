@@ -3672,7 +3672,7 @@ body:has(.jb-world) {
     padding: 0;
   }
   .se-logo {
-    font-size: min(10px, 2.7vw);
+    font-size: min(10px, calc((100vw - 40px) / 37));
   }
   .se.is-results .se-home {
     align-self: flex-start;
