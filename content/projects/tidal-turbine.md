@@ -5,25 +5,39 @@ order: 60
 world: chart
 description: Group design project, a floating tidal turbine based on Magallanes Renovables' designs, sited in the Faroe Islands.
 chart:
-  image: tidal/chart.jpg
-  size: 620
-  alt: A chart of the Faroe Islands in the style of an Admiralty chart, printed at low quality, with tidal diamonds lettered A to E in the sounds between the islands.
+  palette: night
   kicker: North Atlantic Ocean
-  name: Føroyar
+  name: Plans in Føroyar
   subname: (Faroe Islands)
   title: Floating tidal turbine
   subtitle: Group design project, 2026–27
-  streams:
-    - { x: 0.4617, y: 0.3404, bearing: 20 }  # Vestmannasund
-    - { x: 0.5072, y: 0.2836, bearing: 330 }  # Sundini
-    - { x: 0.4983, y: 0.4844, bearing: 100 }  # Skopunarfjørður
-    - { x: 0.55, y: 0.6491, bearing: 80 }  # Suðuroyarfjørður
-    - { x: 0.6129, y: 0.392, bearing: 0 }  # Nólsoyarfjørður
-  rotor: static/tidal/rotor.png
-  rotorAlt: A two-bladed rotor concept with a serrated, whale-fin edge on each blade.
-  rotorCaption: Early rotor concept, the blades modelled on a whale fin.
-  sources: Coastline from Natural Earth, with the smaller islands from a 1 km land mask (GLOBE). Shallow-water tints and tidal streams are schematic.
-  caution: Not to be used for navigation.
+  plans:
+    - area: a
+      letter: A
+      name: Tórshavn
+      day: tidal/plan-a-day.png
+      night: tidal/plan-a-night.png
+      position: 50% 0%
+      alt: A chart plan of Tórshavn harbour, its quays, breakwaters and soundings.
+    - area: b
+      letter: B
+      name: Nólsoyarfjørður
+      day: tidal/plan-b-day.png
+      night: tidal/plan-b-night.png
+      position: 50% 52%
+      label: true
+      alt: A chart plan of Nólsoyarfjørður, the sound between Tórshavn on Streymoy and the island of Nólsoy.
+    - area: d
+      letter: D
+      name: Trongisvágur
+      day: tidal/plan-d-day.png
+      night: tidal/plan-d-night.png
+      position: 50% 40%
+      label: true
+      alt: A chart plan of Trongisvágur, a long fjord on the east side of Suðuroy.
+  render: static/tidal/rotor.png
+  renderAlt: The rotor concept, two blades with a serrated, whale-fin edge.
+  caution: The charts are AI-generated illustrations, not survey data. Not to be used for navigation.
 card:
   stack: projects
   position: 6
