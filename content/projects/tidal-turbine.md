@@ -33,7 +33,7 @@ chart:
       alt: A chart plan of Trongisvágur, a long fjord on the east side of Suðuroy.
   render: static/tidal/rotor.png
   renderAlt: The rotor concept, two blades with a serrated, whale-fin edge.
-  caution: The charts are AI-generated illustrations, not survey data. Not to be used for navigation.
+  disclaimer: Not to be used for navigation
 card:
   stack: projects
   position: 6

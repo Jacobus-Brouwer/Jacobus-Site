@@ -20,7 +20,8 @@ import { Stack, cardsFromPages } from "./cards"
 //                           and whether to label it, where its own title
 //                           block is cropped off
 //     render, renderAlt     the turbine, a path from the site's root
-//     caution               the last note
+//     disclaimer            a small note in the bottom right corner of plan
+//                           D, beside the projects stack
 type Plan = {
   area: string
   letter?: string
@@ -39,7 +40,7 @@ type Chart = {
   plans?: Plan[]
   render?: string
   renderAlt?: string
-  caution?: string
+  disclaimer?: string
 }
 
 export default (() => {
@@ -84,14 +85,7 @@ export default (() => {
             <hr />
             {ch.title && <p class="tc-title">{ch.title}</p>}
             {ch.subtitle && <p class="tc-sub">{ch.subtitle}</p>}
-            <div class="tc-notes">
-              {notes}
-              {ch.caution && (
-                <p class="tc-caution">
-                  <strong>Caution.</strong> {ch.caution}
-                </p>
-              )}
-            </div>
+            <div class="tc-notes">{notes}</div>
           </div>
         </section>
         {b &&
@@ -103,7 +97,7 @@ export default (() => {
               </div>
             ),
           )}
-        {d && plan(d)}
+        {d && plan(d, ch.disclaimer && <p class="tc-disclaimer">{ch.disclaimer}</p>)}
         <div class="jb-box tc-index">
           <Stack id="projects" name="Projects" cards={cardsFromPages(allFiles, current, "projects")} root={root} />
         </div>
