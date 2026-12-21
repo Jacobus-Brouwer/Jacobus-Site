@@ -1,5 +1,6 @@
-// The carbon on the SuMoth page catches the light: a soft gloss on the
-// laminate and the shine on the metal frames follow the pointer.
+// The carbon on the SuMoth page, and under the 9.15 m boat's drawing sheet,
+// catches the light: a soft gloss on the laminate and the shine on the metal
+// frames follow the pointer.
 
 function setupCarbon(world: HTMLElement) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -26,6 +27,6 @@ function setupCarbon(world: HTMLElement) {
 }
 
 document.addEventListener("nav", () => {
-  const world = document.querySelector<HTMLElement>(".jb-world.sm")
+  const world = document.querySelector<HTMLElement>(".jb-world.sm, .jb-world.shc")
   if (world) setupCarbon(world)
 })

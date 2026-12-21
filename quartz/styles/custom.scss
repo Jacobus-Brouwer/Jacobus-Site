@@ -1994,6 +1994,294 @@ body:has(.jb-world) {
   }
 }
 
+/* ---------- The 9.15 m boat: a drawing sheet on carbon ---------- */
+
+/* The drawing-sheet page (.sh) laid on the SuMoth page's laminate: the sheet
+   and its title block in a metal frame at the top left, the graph under it,
+   the text at the top right and the projects stack in the corner. */
+.shc {
+  --gx: 30%;
+  --gy: 20%;
+  --mx: 0.3;
+  --tbh: clamp(80px, 11cqh, 112px);
+  /* The sheet is only as wide as the drawing needs at its height (2.28:1),
+     and the text and projects take whatever is left. */
+  --sw: min(56cqw, calc((56cqh - 62px - var(--tbh)) * 2.28 + 36px));
+  display: block;
+  overflow: hidden;
+  container-type: size;
+  background: #262626;
+}
+.shc-sheet {
+  position: absolute;
+  left: 4cqw;
+  top: 6cqh;
+  width: var(--sw);
+  height: 56cqh;
+  border-radius: 10px;
+  container: shc-sheet / inline-size;
+}
+.shc .sh-draw {
+  position: absolute;
+  inset: 0 0 var(--tbh) 0;
+  grid-column: auto;
+  grid-row: auto;
+}
+.shc .sh-boats {
+  top: 8px;
+  right: 8px;
+}
+.shc .sh-paper {
+  top: 42px;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+}
+.shc .sh-status {
+  top: calc(100% + 10px);
+  bottom: auto;
+  left: 12px;
+  width: calc(36% - 24px);
+  max-width: none;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+.shc .sh-tb {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 64%;
+  height: var(--tbh);
+  grid-column: auto;
+  grid-row: auto;
+  grid-template-columns: minmax(0, 27fr) minmax(0, 36fr) minmax(0, 37fr);
+  border-radius: 0 0 4px 0;
+  overflow: hidden;
+}
+.sh-code {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: var(--jb-text);
+  white-space: nowrap;
+  & span + span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--jb-muted);
+  }
+}
+.shc-fig {
+  position: absolute;
+  left: 4cqw;
+  top: 66cqh;
+  bottom: 5cqh;
+  width: var(--sw);
+  margin: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  & figcaption {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #e6e9ec;
+    text-shadow:
+      0 1px 2px #000000,
+      0 0 8px rgba(0, 0, 0, 0.85);
+  }
+}
+.shc-hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #c3c8cd;
+}
+.shc-fig-open {
+  flex: none;
+  height: 100%;
+  padding: 0;
+  border-radius: 4px;
+  cursor: zoom-in;
+  & img {
+    display: block;
+    height: 100%;
+    width: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+  &:focus-visible {
+    outline: 2px solid #8be0a8;
+    outline-offset: 3px;
+  }
+}
+.shc-dialog {
+  width: min(94vw, 160vh, 1600px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border-radius: 6px;
+  overflow: visible;
+  color: var(--jb-text);
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.82);
+  }
+}
+.shc-close {
+  position: absolute;
+  top: -40px;
+  right: -6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--jb-active-line);
+  border-radius: 4px;
+  background: #000000;
+  color: var(--jb-text);
+  font: 13px/1 "Inconsolata", monospace;
+  cursor: pointer;
+}
+.shc .sm-about {
+  left: calc(7cqw + var(--sw));
+  right: 4cqw;
+  width: auto;
+  top: 6cqh;
+  height: 61cqh;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.shc .sm-proj {
+  left: calc(7cqw + var(--sw));
+  width: auto;
+  height: 30cqh;
+}
+/* On a narrow sheet the title block takes the whole bottom edge and the
+   cursor's readout moves above it, on one line. */
+@container shc-sheet (max-width: 720px) {
+  .shc .sh-draw {
+    bottom: calc(var(--tbh) + 24px);
+  }
+  .shc .sh-status {
+    top: calc(100% + 5px);
+    right: 12px;
+    width: auto;
+    white-space: pre;
+    overflow: hidden;
+  }
+  .shc .sh-tb {
+    width: 100%;
+    border-radius: 0 0 4px 4px;
+  }
+}
+@container shc-sheet (max-width: 480px) {
+  .shc .sh-tb {
+    grid-template-columns: minmax(0, 32fr) minmax(0, 34fr) minmax(0, 34fr);
+  }
+  .shc .sh-logo {
+    padding: 6px;
+  }
+  .sh-code {
+    font-size: 11px;
+    letter-spacing: 0;
+    & span + span {
+      font-size: 11px;
+    }
+  }
+}
+@media (max-height: 780px) and (min-width: 761px) {
+  .shc-fig figcaption {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .shc .sm-about {
+    font-size: 12.5px;
+    line-height: 1.45;
+    padding: 14px 18px;
+  }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .shc .sm-about {
+    top: 4cqh;
+    height: 69cqh;
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.4;
+    & p {
+      margin-bottom: 8px;
+    }
+  }
+  .shc .sm-proj {
+    height: 24cqh;
+  }
+  .shc-hint {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .shc {
+    --tbh: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    container-type: normal;
+    overflow: visible;
+    & > * {
+      flex: none;
+    }
+  }
+  .shc-sheet,
+  .shc-fig,
+  .shc .sm-about,
+  .shc .sm-proj {
+    position: relative !important;
+    z-index: 1;
+    inset: auto;
+    width: auto;
+    height: auto;
+  }
+  .shc-sheet {
+    height: 340px;
+  }
+  .shc .sh-draw {
+    height: auto;
+  }
+  .shc .sh-status {
+    display: none;
+  }
+  .shc .sh-tb {
+    width: 100%;
+    border-radius: 0 0 4px 4px;
+  }
+  .shc-fig {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .shc-fig-open {
+    height: auto;
+    & img {
+      width: 100%;
+      height: auto;
+    }
+  }
+  .shc .sm-proj {
+    height: 420px;
+  }
+}
+
 /* ---------- Short laptop screens ---------- */
 
 @media (max-height: 780px) and (min-width: 761px) {
