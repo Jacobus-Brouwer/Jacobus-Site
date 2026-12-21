@@ -2361,6 +2361,7 @@ body:has(.jb-world) {
   left: 0;
   z-index: 20;
   min-width: 230px;
+  max-width: min(440px, 80vw);
   display: flex;
   flex-direction: column;
   padding: 4px;
@@ -2388,6 +2389,42 @@ body:has(.jb-world) {
     color: #555555;
     cursor: default;
   }
+  & hr {
+    width: 100%;
+    margin: 4px 0;
+    border: 0;
+    border-top: 1px solid var(--jb-line);
+  }
+}
+.ed-ddh {
+  margin: 4px 10px 2px;
+  color: var(--jb-muted);
+  font-size: 11.5px;
+}
+.ed-ddcur {
+  display: block;
+  padding: 6px 10px 6px 24px;
+  border-radius: 4px;
+  background: #151515;
+  color: var(--jb-text);
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: #8be0a8;
+  }
+}
+.ed-wname {
+  max-width: calc(100% - 110px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .ed-body {
   flex: 1;
@@ -2485,15 +2522,17 @@ body:has(.jb-world) {
     }
     /* soft wrap with a hanging indent, as an editor does */
     & > [data-line] {
+      position: relative;
       display: block;
       padding-left: 3.7em;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
       color: #e1e4e8;
       &::before {
+        position: absolute;
+        left: 0;
         width: 2.5em;
-        margin-left: -3.7em;
-        margin-right: 1.2em;
+        margin: 0;
         color: #484f58;
       }
     }

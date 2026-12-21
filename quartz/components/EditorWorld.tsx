@@ -1,7 +1,7 @@
 import { ComponentChildren } from "preact"
 import { Element, Root, RootContent } from "hast"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { FullSlug, joinSegments, pathToRoot } from "../util/path"
+import { FullSlug, joinSegments, pathToRoot, resolveRelative } from "../util/path"
 import { htmlToJsx } from "../util/jsx"
 import { Stack, cardsFromPages } from "./cards"
 // @ts-ignore
@@ -14,8 +14,13 @@ import script from "./scripts/editor.inline"
 // button and log list the report's own shortcomings; to the right, the
 // report's figures and the projects stack (scripts/editor.inline.ts).
 //
+// Every page with `world: editor` is one document in the same editor: the
+// File menu opens any of them, and the projects stack leaves them out while
+// one is open, since they share a single card.
+//
 // Front matter:
 //   editor:
+//     name, position        the document's name and place in File > Open
 //     window                the window's title
 //     pdf                   the report, a file in content/
 //     pages: dir, count, width, height
@@ -27,6 +32,8 @@ import script from "./scripts/editor.inline"
 //     log                   [{ level: error | warning | info, title, page,
 //                           where, detail }], what the compile log reports
 type Editor = {
+  name?: string
+  position?: number
   window?: string
   pdf?: string
   pages: { dir: string; count: number; width?: number; height?: number }
@@ -91,6 +98,19 @@ export default (() => {
     const pdfHref = ed.pdf ? joinSegments(root, ed.pdf) : undefined
     const pdfName = ed.pdf ? ed.pdf.split("/").pop() : "report.pdf"
     const pages = Array.from({ length: ed.pages.count }, (_, i) => i + 1)
+    const docs = allFiles
+      .filter((f) => (f.frontmatter as any)?.world === "editor" && f.slug)
+      .map((f) => {
+        const e = (f.frontmatter as any).editor ?? {}
+        return {
+          slug: f.slug as FullSlug,
+          name: String(e.name ?? f.frontmatter?.title ?? f.slug),
+          position: Number(e.position ?? 99),
+        }
+      })
+      .sort((a, b) => a.position - b.position)
+    const docHrefs = new Set<string>(docs.map((d) => resolveRelative(current, d.slug)))
+    const projectCards = cardsFromPages(allFiles, current, "projects").filter((c) => !docHrefs.has(String(c.href ?? "")))
     const figures = ed.figures ?? []
     const log = ed.log ?? []
     const count = (level: string) => log.filter((l) => l.level === level).length
@@ -113,9 +133,24 @@ export default (() => {
             <details class="ed-m">
               <summary>File</summary>
               <div class="ed-dd">
+                {docs.length > 1 && (
+                  <>
+                    <p class="ed-ddh">Open</p>
+                    {docs.map((d) =>
+                      d.slug === current ? (
+                        <span class="ed-ddcur" aria-current="page">
+                          {d.name}
+                        </span>
+                      ) : (
+                        <a href={resolveRelative(current, d.slug)}>{d.name}</a>
+                      ),
+                    )}
+                    <hr />
+                  </>
+                )}
                 {pdfHref && (
                   <a href={pdfHref} download={pdfName}>
-                    Download the report (PDF)
+                    Download the PDF
                   </a>
                 )}
                 {bibHref && (
@@ -342,7 +377,7 @@ export default (() => {
                 </div>
               )}
               <div class="jb-box ed-proj">
-                <Stack id="projects" name="Projects" cards={cardsFromPages(allFiles, current, "projects")} root={root} />
+                <Stack id="projects" name="Projects" cards={projectCards} root={root} />
               </div>
             </section>
           </div>

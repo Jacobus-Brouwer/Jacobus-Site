@@ -5,6 +5,8 @@ order: 30
 world: editor
 description: Transverse stability of a box catamaran model by the inclining method, with solid ballast and with free surface.
 editor:
+  name: The inclining experiment
+  position: 2
   window: The Inclining Experiment
   pdf: projects/inclining-experiment-report.pdf
   pages:
@@ -98,14 +100,6 @@ editor:
       page: 2
       where: report.pdf, pp. 2–21
       detail: The cover says 26/3/2026.
-card:
-  stack: projects
-  position: 7
-  label: Inclining experiment
-  meta: Naval architecture
-  face: drawing
-  image: projects/tiles/inclining.png
-  pad: 8
 ---
 
 ```latex title="main.tex"
