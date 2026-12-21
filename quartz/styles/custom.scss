@@ -2066,33 +2066,40 @@ body:has(.jb-world) {
   display: flex;
   align-items: flex-end;
   gap: 22px;
+  /* The caption sits in its own black box, framed like the text above it:
+     on the bare carbon it could not be read. */
   & figcaption {
     flex: 1;
     min-width: 0;
-    font-size: 13px;
-    line-height: 1.5;
-    color: #e6e9ec;
-    text-shadow:
-      0 1px 2px #000000,
-      0 0 8px rgba(0, 0, 0, 0.85);
+    max-height: 100%;
+    overflow: auto;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--jb-text);
   }
 }
 .shc-hint {
   display: block;
   margin-top: 8px;
   font-size: 12px;
-  color: #c3c8cd;
+  color: var(--jb-muted);
 }
 .shc-fig-open {
   flex: none;
-  height: 100%;
   padding: 0;
   border-radius: 4px;
   cursor: zoom-in;
+  /* The graph takes the row's height, or at most 58 % of its width, so the
+     caption's box beside it has room to be read. */
   & img {
     display: block;
-    height: 100%;
     width: auto;
+    height: auto;
+    max-height: calc(29cqh - 12px);
+    /* !important: Quartz's own page rule caps images at 100 % by id */
+    max-width: calc(var(--sw) * 0.58 - 12px) !important;
     margin: 0;
     border-radius: 0;
   }
@@ -2191,6 +2198,11 @@ body:has(.jb-world) {
     padding: 14px 18px;
   }
 }
+@media (max-height: 740px) and (min-width: 761px) {
+  .shc-hint {
+    display: none;
+  }
+}
 @media (max-width: 1100px) and (min-width: 761px) {
   .shc .sm-about {
     top: 4cqh;
@@ -2255,6 +2267,8 @@ body:has(.jb-world) {
     & img {
       width: 100%;
       height: auto;
+      max-width: 100% !important;
+      max-height: none;
     }
   }
   .shc .sm-proj {

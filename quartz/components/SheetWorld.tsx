@@ -184,7 +184,7 @@ export default (() => {
               <button class="shc-fig-open sm-metal" type="button" aria-haspopup="dialog">
                 <img src={asset(fig.image)} alt={fig.alt ?? ""} />
               </button>
-              <figcaption>
+              <figcaption class="sm-metal">
                 {fig.caption}
                 <span class="shc-hint">Click the graph to see it full size.</span>
               </figcaption>

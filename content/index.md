@@ -14,8 +14,6 @@ contactCards:
         href: mailto:hello@jacobusbrouwer.com
       - k: Based
         v: Southampton and North Norfolk
-      - k: Looking
-        v: Work experience, summer 2027
   - label: CV
     link: about
     rows:
@@ -28,8 +26,6 @@ sailingCards:
     meta: Miles
     face: big
     big: 3,000 nm
-    lines:
-      - 2,000+ of them on Excelsior.
   - label: Kaya
     meta: "2027"
     rows:
