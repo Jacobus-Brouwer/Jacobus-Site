@@ -5,6 +5,9 @@ order: 70
 world: sumoth
 subtitle: University of Southampton, 2026–27
 team: Southampton | Formula Sailing
+logo: sfs-sail.png
+logoAlt: Southampton Formula Sailing
+carbon: sumoth-carbon.jpg
 photo: sumoth-boat.jpg
 photoAlt: The Southampton SuMoth foiling on Lake Garda, a rider hiking from the wing bar under a white sail.
 caption: The Southampton SuMoth boat at Lake Garda, 2025.
